@@ -7,9 +7,9 @@ import ExerciseKPIs from "./exercise-kpis";
 
 import EditExerciseDialog from "./edit-exercise-dialog";
 
-export default function ExerciseDashboard({ 
-  view = "all" 
-}: { 
+export default function ExerciseDashboard({
+  view = "all"
+}: {
   view?: "all" | "activity" | "insights";
 }) {
   const exercises = useExerciseStore((state) => state.exercises);
@@ -55,18 +55,10 @@ export default function ExerciseDashboard({
       )}
 
       {showInsights && <ExerciseKPIs />}
-      
-      <div className="grid gap-3 lg:grid-cols-2 lg:items-start min-w-0">
-        {showActivity && (
-          <div className="min-w-0">
-            <ExerciseLogCounter key={selectedExercise.id} />
-          </div>
-        ) }
-        {showInsights && (
-          <div className="min-w-0">
-            <ExerciseProgressChart />
-          </div>
-        )}
+
+      <div className="flex gap-3 lg:items-start min-w-0">
+        {showActivity && <ExerciseLogCounter key={selectedExercise.id} />}
+        {showInsights && <ExerciseProgressChart />}
       </div>
     </div>
   );

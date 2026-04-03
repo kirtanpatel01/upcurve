@@ -53,9 +53,9 @@ export default function ExerciseLogCounter() {
   };
 
   return (
-    <div className="flex flex-col gap-3 bg-card rounded-xl p-3 border shadow-sm">
+    <div className="max-w-96 w-full flex flex-col gap-3 bg-card rounded-xl p-3 border">
       <div className="flex items-center justify-between pb-2">
-        <h3 className="font-semibold text-lg">Log Session</h3>
+        <h3 className="font-semibold text-lg">{selectedExercise.name}</h3>
         <Badge variant="secondary" className="px-2 py-1 text-xs">
           Goal: {formatGoal(selectedExercise.goal, selectedExercise.type, selectedExercise.durationUnit)}
         </Badge>
@@ -80,7 +80,7 @@ export default function ExerciseLogCounter() {
                         newValues[i] = Number(e.target.value);
                         setValues(newValues);
                       }}
-                      placeholder="Reps"
+                      placeholder={`${selectedExercise.goal}`}
                     />
                   ) : (
                     <div className="flex items-center gap-2 w-full">

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useExerciseStore } from "./exercise-store-provider";
-import { filterLogsByRange } from "../exercise-grouping";
+import { filterLogsByRange } from "../utils";
 import { Activity, Trophy, CalendarDays } from "lucide-react";
 import { formatSeconds } from "../utils";
 

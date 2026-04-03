@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/chart";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { TimeRange } from "../exercise-grouping";
+import { TimeRange } from "../utils";
 import { useExerciseStore } from "./exercise-store-provider";
 import { formatSeconds } from "../utils";
 import { format, subDays, startOfDay, eachDayOfInterval } from "date-fns";
@@ -59,18 +59,23 @@ export default function ExerciseProgressChart() {
 
     const daysInterval = eachDayOfInterval({ start: startOfDay(startDate), end: startOfDay(endDate) });
     const logMap = new Map<string, number>();
+    const detailsMap = new Map<string, number[]>();
     
     exerciseLogs.forEach((log) => {
-      const dateKey = format(new Date(log.createdAt), "MM-dd");
+      const dateKey = format(new Date(log.createdAt), "d MMM");
       const volume = log.values.reduce((a, b) => a + b, 0);
       logMap.set(dateKey, (logMap.get(dateKey) || 0) + volume);
+      
+      const existingDetails = detailsMap.get(dateKey) || [];
+      detailsMap.set(dateKey, [...existingDetails, ...log.values]);
     });
 
     return daysInterval.map(day => {
-      const dateKey = format(day, "MM-dd");
+      const dateKey = format(day, "d MMM");
       return {
         date: dateKey,
-        volume: logMap.get(dateKey) || 0
+        volume: logMap.get(dateKey) || 0,
+        details: detailsMap.get(dateKey) || []
       };
     });
   }, [logs, selectedExercise, range]);
@@ -105,7 +110,10 @@ export default function ExerciseProgressChart() {
         ) : (
         <ScrollArea className="w-full whitespace-nowrap pb-4">
           <div className="min-w-[450px] w-full">
-            <ChartContainer config={chartConfig} className="aspect-auto h-[260px] w-full">
+            <ChartContainer 
+              config={chartConfig} 
+              className="aspect-auto h-[260px] w-full"
+            >
               <BarChart accessibilityLayer data={chartData} margin={{ top: 20, right: 10, left: 10, bottom: 0 }}>
                 <CartesianGrid vertical={false} />
                 <XAxis 
@@ -116,11 +124,42 @@ export default function ExerciseProgressChart() {
                   tickFormatter={(value) => value}
                 />
                 <ChartTooltip 
-                  cursor={false} 
+                  cursor={{ fill: "var(--muted)", opacity: 0.4 }} 
                   content={
                     <ChartTooltipContent 
-                      hideLabel
-                      formatter={(value) => selectedExercise.type === "duration" ? formatSeconds(Number(value)) : value} 
+                      className="w-auto min-w-[150px] border-[var(--color-volume)]"
+                      indicator="dot"
+                      formatter={(value, name, item) => {
+                        const payload = item.payload;
+                        const details = payload.details as number[];
+                        
+                        if (!details || details.length === 0) return value;
+
+                        const isReps = selectedExercise.type === "reps";
+                        const unitLabel = isReps ? "reps" : "";
+                        
+                        if (isReps) {
+                          const breakdown = details.join(" + ");
+                          return (
+                            <div className="flex flex-col gap-1">
+                              <span className="font-bold text-foreground">
+                                {breakdown} = {value} {unitLabel}
+                              </span>
+                            </div>
+                          );
+                        } else {
+                          const breakdown = details.map(v => `${v}s`).join(" + ");
+                          const totalSeconds = Number(value);
+                          const formattedValue = formatSeconds(totalSeconds);
+                          return (
+                            <div className="flex flex-col gap-1">
+                              <span className="font-bold text-foreground">
+                                {breakdown} = {totalSeconds}s = {formattedValue}
+                              </span>
+                            </div>
+                          );
+                        }
+                      }} 
                     />
                   } 
                 />

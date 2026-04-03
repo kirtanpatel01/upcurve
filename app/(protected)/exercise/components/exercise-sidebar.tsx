@@ -39,7 +39,7 @@ export default function ExerciseSidebar() {
                 className={cn(
                   "justify-start flex-shrink-0 md:w-full h-auto p-2 px-3 transition-all whitespace-nowrap text-left",
                   isSelected
-                    ? "shadow-sm border-primary/50"
+                    ? "shadow-sm border border-primary/50"
                     : "hover:bg-muted bg-background"
                 )}
                 onClick={() => setSelectedExercise(ex)}

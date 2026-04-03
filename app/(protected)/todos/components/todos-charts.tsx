@@ -56,35 +56,39 @@ export function TodosChart() {
   const chartData = useMemo(() => {
     const days = parseInt(timeRange);
     const lastDays = Array.from({ length: days }).map((_, i) => {
-      return format(subDays(new Date(), days - 1 - i), "MMM d");
+      const date = subDays(new Date(), days - 1 - i);
+      return {
+        key: format(date, "yyyy-MM-dd"),
+        label: format(date, "MMM d"),
+      };
     });
 
-    const initialGrouped = lastDays.reduce((acc, dateStr) => {
-      acc[dateStr] = { completed: 0, created: 0 };
+    const initialGrouped = lastDays.reduce((acc, { key }) => {
+      acc[key] = { completed: 0, created: 0 };
       return acc;
     }, {} as Record<string, { completed: number; created: number }>);
 
     const grouped = todos.reduce((acc, todo) => {
-      const createdDateStr = format(new Date(todo.createdAt), "MMM d");
-      if (acc[createdDateStr] !== undefined) {
-        acc[createdDateStr].created += 1;
+      const createdKey = format(new Date(todo.createdAt), "yyyy-MM-dd");
+      if (acc[createdKey]) {
+        acc[createdKey].created += 1;
       }
 
       if (todo.isCompleted) {
         const completionDate = todo.completedAt ? new Date(todo.completedAt) : new Date(todo.createdAt);
-        const completedDateStr = format(completionDate, "MMM d");
-        if (acc[completedDateStr] !== undefined) {
-          acc[completedDateStr].completed += 1;
+        const completedKey = format(new Date(completionDate), "yyyy-MM-dd");
+        if (acc[completedKey]) {
+          acc[completedKey].completed += 1;
         }
       }
 
       return acc;
     }, initialGrouped);
 
-    return lastDays.map((dateStr) => ({
-      date: dateStr,
-      completed: grouped[dateStr].completed,
-      created: grouped[dateStr].created,
+    return lastDays.map(({ key, label }) => ({
+      date: label,
+      completed: grouped[key].completed,
+      created: grouped[key].created,
     }));
   }, [todos, timeRange]);
 
@@ -158,14 +162,12 @@ export function TodosChart() {
               axisLine={false}
               tickMargin={8}
               interval={tickInterval}
-              tickFormatter={(value) => value.slice(0, 3)}
+              tickFormatter={(value) => value}
             />
             <ChartTooltip
               cursor={false}
               content={
-                <ChartTooltipContent
-                  hideLabel
-                />
+                <ChartTooltipContent />
               }
             />
             <Bar 

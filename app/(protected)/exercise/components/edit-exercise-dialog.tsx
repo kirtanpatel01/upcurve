@@ -37,24 +37,24 @@ interface FormValues {
   goalS?: number;
 }
 
-export default function EditExerciseDialog({ 
-  exercise, 
-  trigger 
-}: { 
+export default function EditExerciseDialog({
+  exercise,
+  trigger
+}: {
   exercise: Exercise;
   trigger?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
-  
+
   const initialHMS = exercise.type === "duration" ? secondsToHMS(exercise.goal) : { h: 0, m: 0, s: 0 };
 
   const { register, handleSubmit, setValue, watch, formState: { isSubmitting } } = useForm<FormValues>({
-    defaultValues: { 
+    defaultValues: {
       name: exercise.name,
-      type: exercise.type as "reps" | "duration", 
-      sets: exercise.sets, 
-      goal: exercise.goal, 
+      type: exercise.type as "reps" | "duration",
+      sets: exercise.sets,
+      goal: exercise.goal,
       durationUnit: (exercise.durationUnit as "sec" | "min" | "hr") || "sec",
       goalH: initialHMS.h,
       goalM: initialHMS.m,
@@ -79,7 +79,7 @@ export default function EditExerciseDialog({
       goal: finalGoal,
       durationUnit: data.type === "duration" ? data.durationUnit : null
     };
-    
+
     updateExerciseInStore(exercise.id, updatedData);
     setOpen(false); // Close immediately for smooth UX
 
@@ -121,7 +121,7 @@ export default function EditExerciseDialog({
   const exerciseType = watch("type");
   const durationUnit = watch("durationUnit");
 
-  const showMigrationHelper = exerciseType === "duration" && 
+  const showMigrationHelper = exerciseType === "duration" &&
     exercise.goal < 60 && // Likely old data if it's less than 60 (since old goals were usually small numbers of mins/hrs)
     (exercise.durationUnit === "min" || exercise.durationUnit === "hr");
 
@@ -150,15 +150,15 @@ export default function EditExerciseDialog({
         <DialogHeader>
           <DialogTitle>Edit Exercise</DialogTitle>
         </DialogHeader>
-        
+
         {showMigrationHelper && (
           <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-3 text-sm text-amber-800 dark:text-amber-200 mb-2">
             <p className="font-semibold mb-1">Duration Format Update</p>
             <p className="mb-2 opacity-90">This exercise goal looks like it's from an older version. It's currently being read as {exercise.goal} seconds.</p>
-            <Button 
-              type="button" 
-              variant="outline" 
-              size="sm" 
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
               className="h-7 text-xs border-amber-300 dark:border-amber-800 bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:hover:bg-amber-900"
               onClick={handleMigrate}
             >
@@ -172,11 +172,11 @@ export default function EditExerciseDialog({
             <Label>Name</Label>
             <Input {...register("name", { required: true })} placeholder="Bench Press, Running, etc." />
           </div>
-          
+
           <div className="space-y-2">
             <Label>Type</Label>
-            <Select 
-              value={exerciseType} 
+            <Select
+              value={exerciseType}
               onValueChange={(val: "reps" | "duration") => setValue("type", val)}
             >
               <SelectTrigger>
@@ -218,8 +218,8 @@ export default function EditExerciseDialog({
                       <span className="text-[10px] text-center text-muted-foreground uppercase">sec</span>
                     </div>
                   </div>
-                  <Select 
-                    value={durationUnit} 
+                  <Select
+                    value={durationUnit}
                     onValueChange={(val: "sec" | "min" | "hr") => setValue("durationUnit", val)}
                   >
                     <SelectTrigger className="w-full">
@@ -235,7 +235,7 @@ export default function EditExerciseDialog({
               )}
             </div>
           </div>
-          
+
           <DialogFooter className="flex flex-row justify-between sm:justify-between items-center pt-4">
             <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
               <AlertDialogTrigger asChild>

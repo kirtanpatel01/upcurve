@@ -18,17 +18,21 @@ export default function ExerciseTabs() {
   };
 
   return (
-    <Tabs value={currentTab} onValueChange={handleTabChange} className="w-full">
-      <TabsList className="w-full mb-3">
+    <Tabs 
+      value={currentTab}  
+      onValueChange={handleTabChange} 
+      className="p-3 w-full"
+    >
+      <TabsList className="w-full">
         <TabsTrigger value="activity" className="flex-1">Activity</TabsTrigger>
         <TabsTrigger value="insights" className="flex-1">Insights</TabsTrigger>
       </TabsList>
       
-      <TabsContent value="activity" className="mt-0">
+      <TabsContent value="activity">
         <ExerciseDashboard view="activity" />
       </TabsContent>
       
-      <TabsContent value="insights" className="mt-0">
+      <TabsContent value="insights">
         <ExerciseDashboard view="insights" />
       </TabsContent>
     </Tabs>

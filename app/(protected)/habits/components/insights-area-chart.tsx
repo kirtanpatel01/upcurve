@@ -91,7 +91,7 @@ export default function InsightsAreaChart() {
               dataKey="displayDate"
               tickLine={false}
               axisLine={false}
-              tickMargin={8}
+              tickMargin={16}
               minTickGap={0}
             />
             <ChartTooltip

@@ -13,7 +13,7 @@ export default async function ExercisePage(props: {
   const logs = await getExerciseLogs();
 
   return (
-    <div className="w-full max-w-xl md:max-w-6xl flex flex-col md:flex-row h-[calc(100dvh-4rem)] md:min-h-[calc(100vh-4rem)] overflow-hidden">
+    <div className="w-full max-w-xl md:max-w-7xl flex flex-col md:flex-row h-[calc(100dvh-4rem)] md:min-h-[calc(100vh-4rem)] overflow-hidden">
       <ExerciseStoreProvider initialExercises={exercises} initialLogs={logs}>
         {/* Mobile View: Persistent Selector + Tabs */}
         <div className="flex md:hidden flex-col w-full h-full overflow-hidden">
@@ -27,11 +27,9 @@ export default async function ExercisePage(props: {
           </div>
 
           {/* Activity / Insights Tabs */}
-          <div className="p-3 flex-1 overflow-y-auto">
             <Suspense>
               <ExerciseTabs />
             </Suspense>
-          </div>
         </div>
 
         {/* Desktop View: Sidebar + Hub */}

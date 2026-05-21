@@ -101,7 +101,7 @@ export function TodosChart() {
   );
 
   return (
-    <Card className="mt-3 py-3 sm:py-4 xl:py-0">
+    <Card className="">
       <CardHeader className="flex flex-col items-stretch border-b !p-0 xl:flex-row">
         <div className="flex flex-1 flex-col justify-center gap-1 px-3 sm:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between w-full">
@@ -144,15 +144,15 @@ export function TodosChart() {
           })}
         </div>
       </CardHeader>
-      <CardContent className="px-3 sm:px-4 xl:p-6">
+      <CardContent>
         <ChartContainer config={chartConfig}>
           <BarChart
             accessibilityLayer
             data={chartData}
             margin={{
               top: 20,
-              left: 12,
-              right: 12,
+              left: 0,
+              right: 0,
             }}
           >
             <CartesianGrid vertical={false} />

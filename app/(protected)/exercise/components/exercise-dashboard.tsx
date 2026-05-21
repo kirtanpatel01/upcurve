@@ -3,7 +3,6 @@
 import { useExerciseStore } from "./exercise-store-provider";
 import ExerciseLogCounter from "./exercise-log-counter";
 import ExerciseProgressChart from "./exercise-progress-chart";
-import ExerciseKPIs from "./exercise-kpis";
 
 import EditExerciseDialog from "./edit-exercise-dialog";
 
@@ -39,24 +38,17 @@ export default function ExerciseDashboard({
   const showInsights = view === "all" || view === "insights";
 
   return (
-    <div className="flex flex-col gap-3 pb-6 md:pb-0">
+    <div className="flex flex-col gap-3">
       {showHeader && (
         <div className="flex items-center justify-between">
-          <div className="space-y-1">
-            <h2 className="text-lg md:text-xl font-bold tracking-tight">{selectedExercise.name}</h2>
-            <p className="text-muted-foreground">
-              Track your {selectedExercise.type === "reps" ? "rep counts" : "durations"} and view history.
-            </p>
-          </div>
+          <h2 className="text-lg md:text-xl font-bold tracking-tight">{selectedExercise.name}</h2>
           <div className="hidden md:block">
             <EditExerciseDialog exercise={selectedExercise} />
           </div>
         </div>
       )}
 
-      {showInsights && <ExerciseKPIs />}
-
-      <div className="flex gap-3 lg:items-start min-w-0">
+      <div className="flex gap-3">
         {showActivity && <ExerciseLogCounter key={selectedExercise.id} />}
         {showInsights && <ExerciseProgressChart />}
       </div>

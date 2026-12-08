@@ -459,10 +459,10 @@ function requireReact() {
   return react.exports;
 }
 var reactExports = requireReact();
-const React__default = /* @__PURE__ */ getDefaultExportFromCjs(reactExports);
-const React = /* @__PURE__ */ _mergeNamespaces({
+const React = /* @__PURE__ */ getDefaultExportFromCjs(reactExports);
+const React$1 = /* @__PURE__ */ _mergeNamespaces({
   __proto__: null,
-  default: React__default
+  default: React
 }, [reactExports]);
 var jsxRuntime = { exports: {} };
 var reactJsxRuntime_production = {};
@@ -505,8 +505,8 @@ function requireJsxRuntime() {
 }
 var jsxRuntimeExports = requireJsxRuntime();
 export {
-  React as R,
-  React__default as a,
+  React$1 as R,
+  React as a,
   requireReact as b,
   commonjsGlobal as c,
   getDefaultExportFromCjs as g,

@@ -1,4 +1,4 @@
-import { r as reactExports, a as React__default } from "./react.mjs";
+import { r as reactExports, a as React } from "./react.mjs";
 import { P as PropTypes } from "./prop-types.mjs";
 import { d as deepEqual } from "./fast-equals.mjs";
 function safeRequestAnimationFrame(callback) {
@@ -994,7 +994,7 @@ var Animate = /* @__PURE__ */ (function(_PureComponent) {
       if (count === 1) {
         return cloneContainer(reactExports.Children.only(children));
       }
-      return /* @__PURE__ */ React__default.createElement("div", null, reactExports.Children.map(children, function(child) {
+      return /* @__PURE__ */ React.createElement("div", null, reactExports.Children.map(children, function(child) {
         return cloneContainer(child);
       }));
     }

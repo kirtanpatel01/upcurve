@@ -74,32 +74,37 @@ const createLucideIcon = (iconName, iconNode) => {
   Component.displayName = toPascalCase(iconName);
   return Component;
 };
-const __iconNode$u = [
+const __iconNode$x = [
   ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
   ["path", { d: "M4 8v11a2 2 0 0 0 2 2h2", key: "tvwodi" }],
   ["path", { d: "M20 8v11a2 2 0 0 1-2 2h-2", key: "1gkqxj" }],
   ["path", { d: "m9 15 3-3 3 3", key: "1pd0qc" }],
   ["path", { d: "M12 12v9", key: "192myk" }]
 ];
-const ArchiveRestore = createLucideIcon("archive-restore", __iconNode$u);
-const __iconNode$t = [
+const ArchiveRestore = createLucideIcon("archive-restore", __iconNode$x);
+const __iconNode$w = [
   ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
   ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
   ["path", { d: "M10 12h4", key: "a56b0p" }]
 ];
-const Archive = createLucideIcon("archive", __iconNode$t);
-const __iconNode$s = [
+const Archive = createLucideIcon("archive", __iconNode$w);
+const __iconNode$v = [
+  ["path", { d: "M5 12h14", key: "1ays0h" }],
+  ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+];
+const ArrowRight = createLucideIcon("arrow-right", __iconNode$v);
+const __iconNode$u = [
   ["path", { d: "M5 3h14", key: "7usisc" }],
   ["path", { d: "m18 13-6-6-6 6", key: "1kf1n9" }],
   ["path", { d: "M12 7v14", key: "1akyts" }]
 ];
-const ArrowUpToLine = createLucideIcon("arrow-up-to-line", __iconNode$s);
-const __iconNode$r = [
+const ArrowUpToLine = createLucideIcon("arrow-up-to-line", __iconNode$u);
+const __iconNode$t = [
   ["path", { d: "m5 12 7-7 7 7", key: "hav0vg" }],
   ["path", { d: "M12 19V5", key: "x0mq9r" }]
 ];
-const ArrowUp = createLucideIcon("arrow-up", __iconNode$r);
-const __iconNode$q = [
+const ArrowUp = createLucideIcon("arrow-up", __iconNode$t);
+const __iconNode$s = [
   ["path", { d: "M12 18V5", key: "adv99a" }],
   ["path", { d: "M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4", key: "1e3is1" }],
   ["path", { d: "M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5", key: "1gqd8o" }],
@@ -109,24 +114,36 @@ const __iconNode$q = [
   ["path", { d: "M6 18a4 4 0 0 1-2-7.464", key: "k1g0md" }],
   ["path", { d: "M6.003 5.125a4 4 0 0 0-2.526 5.77", key: "q97ue3" }]
 ];
-const Brain = createLucideIcon("brain", __iconNode$q);
-const __iconNode$p = [
+const Brain = createLucideIcon("brain", __iconNode$s);
+const __iconNode$r = [
+  ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
+  ["path", { d: "M18 17V9", key: "2bz60n" }],
+  ["path", { d: "M13 17V5", key: "1frdt8" }],
+  ["path", { d: "M8 17v-3", key: "17ska0" }]
+];
+const ChartColumn = createLucideIcon("chart-column", __iconNode$r);
+const __iconNode$q = [
   ["path", { d: "M5 21v-6", key: "1hz6c0" }],
   ["path", { d: "M12 21V3", key: "1lcnhd" }],
   ["path", { d: "M19 21V9", key: "unv183" }]
 ];
-const ChartNoAxesColumn = createLucideIcon("chart-no-axes-column", __iconNode$p);
-const __iconNode$o = [
+const ChartNoAxesColumn = createLucideIcon("chart-no-axes-column", __iconNode$q);
+const __iconNode$p = [
   ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
   ["path", { d: "M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7", key: "lw07rv" }]
 ];
-const ChartSpline = createLucideIcon("chart-spline", __iconNode$o);
-const __iconNode$n = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-const Check = createLucideIcon("check", __iconNode$n);
-const __iconNode$m = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-const ChevronDown = createLucideIcon("chevron-down", __iconNode$m);
-const __iconNode$l = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
-const ChevronUp = createLucideIcon("chevron-up", __iconNode$l);
+const ChartSpline = createLucideIcon("chart-spline", __iconNode$p);
+const __iconNode$o = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
+const Check = createLucideIcon("check", __iconNode$o);
+const __iconNode$n = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+const ChevronDown = createLucideIcon("chevron-down", __iconNode$n);
+const __iconNode$m = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
+const ChevronUp = createLucideIcon("chevron-up", __iconNode$m);
+const __iconNode$l = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+];
+const CircleCheck = createLucideIcon("circle-check", __iconNode$l);
 const __iconNode$k = [
   [
     "path",
@@ -327,7 +344,7 @@ const __iconNode = [
 ];
 const X = createLucideIcon("x", __iconNode);
 export {
-  ArchiveRestore as A,
+  ArrowRight as A,
   Brain as B,
   ChartSpline as C,
   Dumbbell as D,
@@ -344,18 +361,21 @@ export {
   X,
   ListTodo as a,
   LogOut as b,
-  Plus as c,
-  Pencil as d,
-  ChevronDown as e,
-  Check as f,
-  ChevronUp as g,
-  Pen as h,
-  Archive as i,
-  Mail as j,
-  ArrowUp as k,
-  Sparkles as l,
-  SkipForward as m,
-  PartyPopper as n,
-  ChartNoAxesColumn as o,
-  ArrowUpToLine as p
+  CircleCheck as c,
+  ChartColumn as d,
+  Plus as e,
+  Pencil as f,
+  ChevronDown as g,
+  Check as h,
+  ChevronUp as i,
+  ArchiveRestore as j,
+  Pen as k,
+  Archive as l,
+  Mail as m,
+  ArrowUp as n,
+  Sparkles as o,
+  SkipForward as p,
+  PartyPopper as q,
+  ChartNoAxesColumn as r,
+  ArrowUpToLine as s
 };

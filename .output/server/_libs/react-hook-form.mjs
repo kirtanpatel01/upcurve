@@ -1,4 +1,4 @@
-import { a as React__default } from "./react.mjs";
+import { a as React } from "./react.mjs";
 var isCheckBoxInput = (element) => element.type === "checkbox";
 var isDateObject = (value) => value instanceof Date;
 var isNullOrUndefined = (value) => value == null;
@@ -84,7 +84,7 @@ const INPUT_VALIDATION_RULES = {
   required: "required",
   validate: "validate"
 };
-const HookFormControlContext = React__default.createContext(null);
+const HookFormControlContext = React.createContext(null);
 HookFormControlContext.displayName = "HookFormControlContext";
 var getProxyFormState = (formState, control, localProxyFormState, isRoot = true) => {
   const result = {
@@ -103,7 +103,7 @@ var getProxyFormState = (formState, control, localProxyFormState, isRoot = true)
   }
   return result;
 };
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? React__default.useLayoutEffect : React__default.useEffect;
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 var isString = (value) => typeof value === "string";
 var generateWatchOutput = (names, _names, formValues, isGlobal, defaultValue) => {
   if (isString(names)) {
@@ -148,7 +148,7 @@ function deepEqual(object1, object2, _internal_visited = /* @__PURE__ */ new Wea
   }
   return true;
 }
-const HookFormContext = React__default.createContext(null);
+const HookFormContext = React.createContext(null);
 HookFormContext.displayName = "HookFormContext";
 var appendErrors = (name, validateAllFieldCriteria, errors, type, message) => validateAllFieldCriteria ? {
   ...errors[name],
@@ -1518,9 +1518,9 @@ function createFormControl(props = {}) {
   };
 }
 function useForm(props = {}) {
-  const _formControl = React__default.useRef(void 0);
-  const _values = React__default.useRef(void 0);
-  const [formState, updateFormState] = React__default.useState({
+  const _formControl = React.useRef(void 0);
+  const _values = React.useRef(void 0);
+  const [formState, updateFormState] = React.useState({
     isDirty: false,
     isValidating: false,
     isLoading: isFunction(props.defaultValues),
@@ -1569,8 +1569,8 @@ function useForm(props = {}) {
     control._formState.isReady = true;
     return sub;
   }, [control]);
-  React__default.useEffect(() => control._disableForm(props.disabled), [control, props.disabled]);
-  React__default.useEffect(() => {
+  React.useEffect(() => control._disableForm(props.disabled), [control, props.disabled]);
+  React.useEffect(() => {
     if (props.mode) {
       control._options.mode = props.mode;
     }
@@ -1578,18 +1578,18 @@ function useForm(props = {}) {
       control._options.reValidateMode = props.reValidateMode;
     }
   }, [control, props.mode, props.reValidateMode]);
-  React__default.useEffect(() => {
+  React.useEffect(() => {
     if (props.errors) {
       control._setErrors(props.errors);
       control._focusError();
     }
   }, [control, props.errors]);
-  React__default.useEffect(() => {
+  React.useEffect(() => {
     props.shouldUnregister && control._subjects.state.next({
       values: control._getWatch()
     });
   }, [control, props.shouldUnregister]);
-  React__default.useEffect(() => {
+  React.useEffect(() => {
     if (control._proxyFormState.isDirty) {
       const isDirty = control._getDirty();
       if (isDirty !== formState.isDirty) {
@@ -1599,7 +1599,7 @@ function useForm(props = {}) {
       }
     }
   }, [control, formState.isDirty]);
-  React__default.useEffect(() => {
+  React.useEffect(() => {
     var _a;
     if (props.values && !deepEqual(props.values, _values.current)) {
       control._reset(props.values, {
@@ -1615,7 +1615,7 @@ function useForm(props = {}) {
       control._resetDefaultValues();
     }
   }, [control, props.values]);
-  React__default.useEffect(() => {
+  React.useEffect(() => {
     if (!control._state.mount) {
       control._setValid();
       control._state.mount = true;
@@ -1626,7 +1626,7 @@ function useForm(props = {}) {
     }
     control._removeUnmounted();
   });
-  _formControl.current.formState = React__default.useMemo(() => getProxyFormState(formState, control), [control, formState]);
+  _formControl.current.formState = React.useMemo(() => getProxyFormState(formState, control), [control, formState]);
   return _formControl.current;
 }
 export {

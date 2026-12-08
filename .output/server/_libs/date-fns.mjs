@@ -134,6 +134,27 @@ function eachDayOfInterval(interval, options) {
   }
   return reversed ? dates.reverse() : dates;
 }
+function eachMonthOfInterval(interval, options) {
+  const { start, end } = normalizeInterval(options?.in, interval);
+  let reversed = +start > +end;
+  const endTime = reversed ? +start : +end;
+  const date = reversed ? end : start;
+  date.setHours(0, 0, 0, 0);
+  date.setDate(1);
+  let step = 1;
+  const dates = [];
+  while (+date <= endTime) {
+    dates.push(constructFrom(start, date));
+    date.setMonth(date.getMonth() + step);
+  }
+  return reversed ? dates.reverse() : dates;
+}
+function startOfMonth(date, options) {
+  const _date = toDate(date, options?.in);
+  _date.setDate(1);
+  _date.setHours(0, 0, 0, 0);
+  return _date;
+}
 function startOfYear(date, options) {
   const date_ = toDate(date, options?.in);
   date_.setFullYear(date_.getFullYear(), 0, 1);
@@ -1523,6 +1544,8 @@ function subDays(date, amount, options) {
 }
 export {
   startOfDay as a,
+  eachMonthOfInterval as b,
+  startOfMonth as c,
   eachDayOfInterval as e,
   format as f,
   isSameDay as i,

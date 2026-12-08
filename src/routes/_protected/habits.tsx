@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import HabitList from "@/src/features/habits/components/habit-list";
 import ArchivedHabits from "@/src/features/habits/components/archived-habits";
 import HabitStoreProvider from "@/src/features/habits/components/habit-store-provider";
-import HabitTabs from "@/src/features/habits/components/habit-tabs";
+import HabitSummaryHeader from "@/src/features/habits/components/habit-summary-header";
 import {
   Accordion,
   AccordionContent,
@@ -38,16 +38,16 @@ function HabitsPage() {
       historicalStats={historicalStats || []}
       today={today}
     >
-      {/* Desktop View */}
-      <div className="hidden md:flex w-full gap-4 items-start p-4">
-        <div className="space-y-4 flex-1 max-w-lg">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:flex-row md:items-start">
+        <div className="flex-1 max-w-lg space-y-4">
+          <HabitSummaryHeader />
           <HabitList />
 
           {archivedHabits?.length > 0 && (
-            <Accordion type="single" collapsible className="mt-8 border-none">
+            <Accordion type="single" collapsible className="mt-4 border-none">
               <AccordionItem value="archived" className="border-none">
                 <AccordionTrigger className="hover:no-underline opacity-60 text-sm">
-                  View Archived Habits
+                  View Archived Habits ({archivedHabits.length})
                 </AccordionTrigger>
                 <AccordionContent>
                   <ArchivedHabits />
@@ -57,14 +57,11 @@ function HabitsPage() {
           )}
         </div>
 
-        <div className="w-full max-w-md 2xl:max-w-lg space-y-4">
+        <div className="hidden md:block w-full max-w-md 2xl:max-w-lg space-y-4">
           <InsightsRadialChart />
           <InsightsAreaChart />
         </div>
       </div>
-
-      {/* Mobile View */}
-      <HabitTabs />
     </HabitStoreProvider>
   );
 }

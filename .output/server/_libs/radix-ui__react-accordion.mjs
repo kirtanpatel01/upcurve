@@ -1,4 +1,4 @@
-import { a as React__default, j as jsxRuntimeExports } from "./react.mjs";
+import { a as React, j as jsxRuntimeExports } from "./react.mjs";
 import { c as createContextScope } from "./radix-ui__react-context.mjs";
 import { c as createCollection } from "./radix-ui__react-collection.mjs";
 import { u as useComposedRefs } from "./radix-ui__react-compose-refs.mjs";
@@ -16,7 +16,7 @@ var [createAccordionContext] = createContextScope(ACCORDION_NAME, [
   createCollapsibleScope
 ]);
 var useCollapsibleScope = createCollapsibleScope();
-var Accordion = React__default.forwardRef(
+var Accordion = React.forwardRef(
   (props, forwardedRef) => {
     const { type, ...accordionProps } = props;
     const singleProps = accordionProps;
@@ -30,7 +30,7 @@ var [AccordionCollapsibleProvider, useAccordionCollapsibleContext] = createAccor
   ACCORDION_NAME,
   { collapsible: false }
 );
-var AccordionImplSingle = React__default.forwardRef(
+var AccordionImplSingle = React.forwardRef(
   (props, forwardedRef) => {
     const {
       value: valueProp,
@@ -50,15 +50,15 @@ var AccordionImplSingle = React__default.forwardRef(
       AccordionValueProvider,
       {
         scope: props.__scopeAccordion,
-        value: React__default.useMemo(() => value ? [value] : [], [value]),
+        value: React.useMemo(() => value ? [value] : [], [value]),
         onItemOpen: setValue,
-        onItemClose: React__default.useCallback(() => collapsible && setValue(""), [collapsible, setValue]),
+        onItemClose: React.useCallback(() => collapsible && setValue(""), [collapsible, setValue]),
         children: /* @__PURE__ */ jsxRuntimeExports.jsx(AccordionCollapsibleProvider, { scope: props.__scopeAccordion, collapsible, children: /* @__PURE__ */ jsxRuntimeExports.jsx(AccordionImpl, { ...accordionSingleProps, ref: forwardedRef }) })
       }
     );
   }
 );
-var AccordionImplMultiple = React__default.forwardRef((props, forwardedRef) => {
+var AccordionImplMultiple = React.forwardRef((props, forwardedRef) => {
   const {
     value: valueProp,
     defaultValue,
@@ -72,11 +72,11 @@ var AccordionImplMultiple = React__default.forwardRef((props, forwardedRef) => {
     onChange: onValueChange,
     caller: ACCORDION_NAME
   });
-  const handleItemOpen = React__default.useCallback(
+  const handleItemOpen = React.useCallback(
     (itemValue) => setValue((prevValue = []) => [...prevValue, itemValue]),
     [setValue]
   );
-  const handleItemClose = React__default.useCallback(
+  const handleItemClose = React.useCallback(
     (itemValue) => setValue((prevValue = []) => prevValue.filter((value2) => value2 !== itemValue)),
     [setValue]
   );
@@ -92,10 +92,10 @@ var AccordionImplMultiple = React__default.forwardRef((props, forwardedRef) => {
   );
 });
 var [AccordionImplProvider, useAccordionContext] = createAccordionContext(ACCORDION_NAME);
-var AccordionImpl = React__default.forwardRef(
+var AccordionImpl = React.forwardRef(
   (props, forwardedRef) => {
     const { __scopeAccordion, disabled, dir, orientation = "vertical", ...accordionProps } = props;
-    const accordionRef = React__default.useRef(null);
+    const accordionRef = React.useRef(null);
     const composedRefs = useComposedRefs(accordionRef, forwardedRef);
     const getItems = useCollection(__scopeAccordion);
     const direction = useDirection(dir);
@@ -184,7 +184,7 @@ var AccordionImpl = React__default.forwardRef(
 );
 var ITEM_NAME = "AccordionItem";
 var [AccordionItemProvider, useAccordionItemContext] = createAccordionContext(ITEM_NAME);
-var AccordionItem = React__default.forwardRef(
+var AccordionItem = React.forwardRef(
   (props, forwardedRef) => {
     const { __scopeAccordion, value, ...accordionItemProps } = props;
     const accordionContext = useAccordionContext(ITEM_NAME, __scopeAccordion);
@@ -225,7 +225,7 @@ var AccordionItem = React__default.forwardRef(
 );
 AccordionItem.displayName = ITEM_NAME;
 var HEADER_NAME = "AccordionHeader";
-var AccordionHeader = React__default.forwardRef(
+var AccordionHeader = React.forwardRef(
   (props, forwardedRef) => {
     const { __scopeAccordion, ...headerProps } = props;
     const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
@@ -244,7 +244,7 @@ var AccordionHeader = React__default.forwardRef(
 );
 AccordionHeader.displayName = HEADER_NAME;
 var TRIGGER_NAME = "AccordionTrigger";
-var AccordionTrigger = React__default.forwardRef(
+var AccordionTrigger = React.forwardRef(
   (props, forwardedRef) => {
     const { __scopeAccordion, ...triggerProps } = props;
     const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);
@@ -266,7 +266,7 @@ var AccordionTrigger = React__default.forwardRef(
 );
 AccordionTrigger.displayName = TRIGGER_NAME;
 var CONTENT_NAME = "AccordionContent";
-var AccordionContent = React__default.forwardRef(
+var AccordionContent = React.forwardRef(
   (props, forwardedRef) => {
     const { __scopeAccordion, ...contentProps } = props;
     const accordionContext = useAccordionContext(ACCORDION_NAME, __scopeAccordion);

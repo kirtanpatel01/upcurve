@@ -1,5 +1,5 @@
 import { c as clsx } from "./clsx.mjs";
-import { r as reactExports, a as React__default } from "./react.mjs";
+import { r as reactExports, a as React } from "./react.mjs";
 import { i as isNumber$1, a as isNan, b as isString, g as get, c as isNil, d as isObject, e as isFunction, u as upperFirst, f as uniqBy, s as sortBy, t as throttle, h as flatMap, m as min, j as max, k as isEqual, l as last, n as maxBy, o as minBy, p as isPlainObject, q as isBoolean, r as range, v as every, w as mapValues, x as memoize, y as find, z as some } from "./lodash.mjs";
 import { A as Animate } from "./react-smooth.mjs";
 import { i as invariant } from "./tiny-invariant.mjs";
@@ -756,13 +756,13 @@ function Surface(props) {
     y: 0
   };
   var layerClass = clsx("recharts-surface", className);
-  return /* @__PURE__ */ React__default.createElement("svg", _extends$w({}, filterProps(others, true, "svg"), {
+  return /* @__PURE__ */ React.createElement("svg", _extends$w({}, filterProps(others, true, "svg"), {
     className: layerClass,
     width,
     height,
     style,
     viewBox: "".concat(svgView.x, " ").concat(svgView.y, " ").concat(svgView.width, " ").concat(svgView.height)
-  }), /* @__PURE__ */ React__default.createElement("title", null, title), /* @__PURE__ */ React__default.createElement("desc", null, desc), children);
+  }), /* @__PURE__ */ React.createElement("title", null, title), /* @__PURE__ */ React.createElement("desc", null, desc), children);
 }
 var _excluded$i = ["children", "className"];
 function _extends$v() {
@@ -805,10 +805,10 @@ function _objectWithoutPropertiesLoose$i(source, excluded) {
   }
   return target;
 }
-var Layer = /* @__PURE__ */ React__default.forwardRef(function(props, ref) {
+var Layer = /* @__PURE__ */ React.forwardRef(function(props, ref) {
   var children = props.children, className = props.className, others = _objectWithoutProperties$i(props, _excluded$i);
   var layerClass = clsx("recharts-layer", className);
-  return /* @__PURE__ */ React__default.createElement("g", _extends$v({
+  return /* @__PURE__ */ React.createElement("g", _extends$v({
     className: layerClass
   }, filterProps(others, true), {
     ref
@@ -967,7 +967,7 @@ var Symbols = function Symbols2(_ref) {
   var className = props.className, cx = props.cx, cy = props.cy;
   var filteredProps = filterProps(props, true);
   if (cx === +cx && cy === +cy && size === +size) {
-    return /* @__PURE__ */ React__default.createElement("path", _extends$u({}, filteredProps, {
+    return /* @__PURE__ */ React.createElement("path", _extends$u({}, filteredProps, {
       className: clsx("recharts-symbols", className),
       transform: "translate(".concat(cx, ", ").concat(cy, ")"),
       d: getPath4()
@@ -1131,7 +1131,7 @@ var DefaultLegendContent = /* @__PURE__ */ (function(_PureComponent) {
         var thirdSize = SIZE / 3;
         var color = data.inactive ? inactiveColor : data.color;
         if (data.type === "plainline") {
-          return /* @__PURE__ */ React__default.createElement("line", {
+          return /* @__PURE__ */ React.createElement("line", {
             strokeWidth: 4,
             fill: "none",
             stroke: color,
@@ -1144,7 +1144,7 @@ var DefaultLegendContent = /* @__PURE__ */ (function(_PureComponent) {
           });
         }
         if (data.type === "line") {
-          return /* @__PURE__ */ React__default.createElement("path", {
+          return /* @__PURE__ */ React.createElement("path", {
             strokeWidth: 4,
             fill: "none",
             stroke: color,
@@ -1153,19 +1153,19 @@ var DefaultLegendContent = /* @__PURE__ */ (function(_PureComponent) {
           });
         }
         if (data.type === "rect") {
-          return /* @__PURE__ */ React__default.createElement("path", {
+          return /* @__PURE__ */ React.createElement("path", {
             stroke: "none",
             fill: color,
             d: "M0,".concat(SIZE / 8, "h").concat(SIZE, "v").concat(SIZE * 3 / 4, "h").concat(-SIZE, "z"),
             className: "recharts-legend-icon"
           });
         }
-        if (/* @__PURE__ */ React__default.isValidElement(data.legendIcon)) {
+        if (/* @__PURE__ */ React.isValidElement(data.legendIcon)) {
           var iconProps = _objectSpread$A({}, data);
           delete iconProps.legendIcon;
-          return /* @__PURE__ */ React__default.cloneElement(data.legendIcon, iconProps);
+          return /* @__PURE__ */ React.cloneElement(data.legendIcon, iconProps);
         }
-        return /* @__PURE__ */ React__default.createElement(Symbols, {
+        return /* @__PURE__ */ React.createElement(Symbols, {
           fill: color,
           cx: halfSize,
           cy: halfSize,
@@ -1214,16 +1214,16 @@ var DefaultLegendContent = /* @__PURE__ */ (function(_PureComponent) {
           // eslint-disable-line max-len
         );
         var color = entry.inactive ? inactiveColor : entry.color;
-        return /* @__PURE__ */ React__default.createElement("li", _extends$t({
+        return /* @__PURE__ */ React.createElement("li", _extends$t({
           className,
           style: itemStyle,
           key: "legend-item-".concat(i)
-        }, adaptEventsOfChild(_this.props, entry, i)), /* @__PURE__ */ React__default.createElement(Surface, {
+        }, adaptEventsOfChild(_this.props, entry, i)), /* @__PURE__ */ React.createElement(Surface, {
           width: iconSize,
           height: iconSize,
           viewBox,
           style: svgStyle
-        }, _this.renderIcon(entry)), /* @__PURE__ */ React__default.createElement("span", {
+        }, _this.renderIcon(entry)), /* @__PURE__ */ React.createElement("span", {
           className: "recharts-legend-item-text",
           style: {
             color
@@ -1243,7 +1243,7 @@ var DefaultLegendContent = /* @__PURE__ */ (function(_PureComponent) {
         margin: 0,
         textAlign: layout === "horizontal" ? align : "left"
       };
-      return /* @__PURE__ */ React__default.createElement("ul", {
+      return /* @__PURE__ */ React.createElement("ul", {
         className: "recharts-default-legend",
         style: finalStyle
       }, this.renderItems());
@@ -1418,15 +1418,15 @@ function defaultUniqBy$1(entry) {
   return entry.value;
 }
 function renderContent$1(content, props) {
-  if (/* @__PURE__ */ React__default.isValidElement(content)) {
-    return /* @__PURE__ */ React__default.cloneElement(content, props);
+  if (/* @__PURE__ */ React.isValidElement(content)) {
+    return /* @__PURE__ */ React.cloneElement(content, props);
   }
   if (typeof content === "function") {
-    return /* @__PURE__ */ React__default.createElement(content, props);
+    return /* @__PURE__ */ React.createElement(content, props);
   }
   props.ref;
   var otherProps = _objectWithoutProperties$g(props, _excluded$g);
-  return /* @__PURE__ */ React__default.createElement(DefaultLegendContent, otherProps);
+  return /* @__PURE__ */ React.createElement(DefaultLegendContent, otherProps);
 }
 var EPS$1 = 1;
 var Legend = /* @__PURE__ */ (function(_PureComponent) {
@@ -1542,7 +1542,7 @@ var Legend = /* @__PURE__ */ (function(_PureComponent) {
         width: width || "auto",
         height: height || "auto"
       }, this.getDefaultPosition(wrapperStyle)), wrapperStyle);
-      return /* @__PURE__ */ React__default.createElement("div", {
+      return /* @__PURE__ */ React.createElement("div", {
         className: "recharts-legend-wrapper",
         style: outerStyle,
         ref: function ref(node) {
@@ -1721,22 +1721,22 @@ var DefaultTooltipContent = function DefaultTooltipContent2(props) {
         }
         return (
           // eslint-disable-next-line react/no-array-index-key
-          /* @__PURE__ */ React__default.createElement("li", {
+          /* @__PURE__ */ React.createElement("li", {
             className: "recharts-tooltip-item",
             key: "tooltip-item-".concat(i),
             style: finalItemStyle
-          }, isNumOrStr(finalName) ? /* @__PURE__ */ React__default.createElement("span", {
+          }, isNumOrStr(finalName) ? /* @__PURE__ */ React.createElement("span", {
             className: "recharts-tooltip-item-name"
-          }, finalName) : null, isNumOrStr(finalName) ? /* @__PURE__ */ React__default.createElement("span", {
+          }, finalName) : null, isNumOrStr(finalName) ? /* @__PURE__ */ React.createElement("span", {
             className: "recharts-tooltip-item-separator"
-          }, separator) : null, /* @__PURE__ */ React__default.createElement("span", {
+          }, separator) : null, /* @__PURE__ */ React.createElement("span", {
             className: "recharts-tooltip-item-value"
-          }, finalValue), /* @__PURE__ */ React__default.createElement("span", {
+          }, finalValue), /* @__PURE__ */ React.createElement("span", {
             className: "recharts-tooltip-item-unit"
           }, entry.unit || ""))
         );
       });
-      return /* @__PURE__ */ React__default.createElement("ul", {
+      return /* @__PURE__ */ React.createElement("ul", {
         className: "recharts-tooltip-item-list",
         style: listStyle
       }, items);
@@ -1764,13 +1764,13 @@ var DefaultTooltipContent = function DefaultTooltipContent2(props) {
     role: "status",
     "aria-live": "assertive"
   } : {};
-  return /* @__PURE__ */ React__default.createElement("div", _extends$s({
+  return /* @__PURE__ */ React.createElement("div", _extends$s({
     className: wrapperCN,
     style: finalStyle
-  }, accessibilityAttributes), /* @__PURE__ */ React__default.createElement("p", {
+  }, accessibilityAttributes), /* @__PURE__ */ React.createElement("p", {
     className: labelCN,
     style: finalLabelStyle
-  }, /* @__PURE__ */ React__default.isValidElement(finalLabel) ? finalLabel : "".concat(finalLabel)), renderContent2());
+  }, /* @__PURE__ */ React.isValidElement(finalLabel) ? finalLabel : "".concat(finalLabel)), renderContent2());
 };
 function _typeof$D(o) {
   "@babel/helpers - typeof";
@@ -2113,7 +2113,7 @@ var TooltipBoundingBox = /* @__PURE__ */ (function(_PureComponent) {
       return (
         // This element allow listening to the `Escape` key.
         // See https://github.com/recharts/recharts/pull/2925
-        /* @__PURE__ */ React__default.createElement("div", {
+        /* @__PURE__ */ React.createElement("div", {
           tabIndex: -1,
           className: cssClasses,
           style: outerStyle,
@@ -2254,13 +2254,13 @@ function defaultUniqBy(entry) {
   return entry.dataKey;
 }
 function renderContent(content, props) {
-  if (/* @__PURE__ */ React__default.isValidElement(content)) {
-    return /* @__PURE__ */ React__default.cloneElement(content, props);
+  if (/* @__PURE__ */ React.isValidElement(content)) {
+    return /* @__PURE__ */ React.cloneElement(content, props);
   }
   if (typeof content === "function") {
-    return /* @__PURE__ */ React__default.createElement(content, props);
+    return /* @__PURE__ */ React.createElement(content, props);
   }
-  return /* @__PURE__ */ React__default.createElement(DefaultTooltipContent, props);
+  return /* @__PURE__ */ React.createElement(DefaultTooltipContent, props);
 }
 var Tooltip = /* @__PURE__ */ (function(_PureComponent) {
   function Tooltip2() {
@@ -2280,7 +2280,7 @@ var Tooltip = /* @__PURE__ */ (function(_PureComponent) {
         }), payloadUniqBy, defaultUniqBy);
       }
       var hasPayload = finalPayload.length > 0;
-      return /* @__PURE__ */ React__default.createElement(TooltipBoundingBox, {
+      return /* @__PURE__ */ React.createElement(TooltipBoundingBox, {
         allowEscapeViewBox,
         animationDuration,
         animationEasing,
@@ -2505,8 +2505,8 @@ var ResponsiveContainer = /* @__PURE__ */ reactExports.forwardRef(function(_ref,
     }
     warn(calculatedWidth > 0 || calculatedHeight > 0, "The width(%s) and height(%s) of chart should be greater than 0,\n       please check the style of container, or the props width(%s) and height(%s),\n       or add a minWidth(%s) or minHeight(%s) or use aspect(%s) to control the\n       height and width.", calculatedWidth, calculatedHeight, width, height, minWidth, minHeight, aspect);
     var isCharts = !Array.isArray(children) && getDisplayName(children.type).endsWith("Chart");
-    return React__default.Children.map(children, function(child) {
-      if (/* @__PURE__ */ React__default.isValidElement(child)) {
+    return React.Children.map(children, function(child) {
+      if (/* @__PURE__ */ React.isValidElement(child)) {
         return /* @__PURE__ */ reactExports.cloneElement(child, _objectSpread$v({
           width: calculatedWidth,
           height: calculatedHeight
@@ -2522,7 +2522,7 @@ var ResponsiveContainer = /* @__PURE__ */ reactExports.forwardRef(function(_ref,
       return child;
     });
   }, [aspect, children, height, maxHeight, minHeight, minWidth, sizes, width]);
-  return /* @__PURE__ */ React__default.createElement("div", {
+  return /* @__PURE__ */ React.createElement("div", {
     id: id ? "".concat(id) : void 0,
     className: clsx("recharts-responsive-container", className),
     style: _objectSpread$v(_objectSpread$v({}, style), {}, {
@@ -3148,7 +3148,7 @@ var Text = function Text2(_ref5) {
   if (transforms.length) {
     textProps.transform = transforms.join(" ");
   }
-  return /* @__PURE__ */ React__default.createElement("text", _extends$r({}, filterProps(textProps, true), {
+  return /* @__PURE__ */ React.createElement("text", _extends$r({}, filterProps(textProps, true), {
     x,
     y,
     className: clsx("recharts-text", className),
@@ -3159,7 +3159,7 @@ var Text = function Text2(_ref5) {
     return (
       // duplicate words will cause duplicate keys
       // eslint-disable-next-line react/no-array-index-key
-      /* @__PURE__ */ React__default.createElement("tspan", {
+      /* @__PURE__ */ React.createElement("tspan", {
         x,
         dy: index === 0 ? startDy : lineHeight,
         key: "".concat(words, "-").concat(index)
@@ -3424,23 +3424,23 @@ var ErrorBar = /* @__PURE__ */ (function(_React$Component) {
             y2: _yMin
           });
         }
-        return /* @__PURE__ */ React__default.createElement(Layer, _extends$q({
+        return /* @__PURE__ */ React.createElement(Layer, _extends$q({
           className: "recharts-errorBar",
           key: "bar-".concat(lineCoordinates.map(function(c) {
             return "".concat(c.x1, "-").concat(c.x2, "-").concat(c.y1, "-").concat(c.y2);
           }))
         }, svgProps), lineCoordinates.map(function(coordinates) {
-          return /* @__PURE__ */ React__default.createElement("line", _extends$q({}, coordinates, {
+          return /* @__PURE__ */ React.createElement("line", _extends$q({}, coordinates, {
             key: "line-".concat(coordinates.x1, "-").concat(coordinates.x2, "-").concat(coordinates.y1, "-").concat(coordinates.y2)
           }));
         }));
       });
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-errorBars"
       }, errorBars);
     }
   }]);
-})(React__default.Component);
+})(React.Component);
 _defineProperty$x(ErrorBar, "defaultProps", {
   stroke: "black",
   strokeWidth: 1.5,
@@ -4832,13 +4832,13 @@ var renderRadialLabel = function renderRadialLabel2(labelProps, label, attrs) {
   var endPoint = polarToCartesian(cx, cy, radius, labelAngle + (direction ? 1 : -1) * 359);
   var path = "M".concat(startPoint.x, ",").concat(startPoint.y, "\n    A").concat(radius, ",").concat(radius, ",0,1,").concat(direction ? 0 : 1, ",\n    ").concat(endPoint.x, ",").concat(endPoint.y);
   var id = isNil(labelProps.id) ? uniqueId("recharts-radial-line-") : labelProps.id;
-  return /* @__PURE__ */ React__default.createElement("text", _extends$p({}, attrs, {
+  return /* @__PURE__ */ React.createElement("text", _extends$p({}, attrs, {
     dominantBaseline: "central",
     className: clsx("recharts-radial-bar-label", className)
-  }), /* @__PURE__ */ React__default.createElement("defs", null, /* @__PURE__ */ React__default.createElement("path", {
+  }), /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("path", {
     id,
     d: path
-  })), /* @__PURE__ */ React__default.createElement("textPath", {
+  })), /* @__PURE__ */ React.createElement("textPath", {
     xlinkHref: "#".concat(id)
   }, label));
 };
@@ -5060,7 +5060,7 @@ function Label(_ref4) {
     return renderRadialLabel(props, label, attrs);
   }
   var positionAttrs = isPolarLabel ? getAttrsOfPolarLabel(props) : getAttrsOfCartesianLabel(props);
-  return /* @__PURE__ */ React__default.createElement(Text, _extends$p({
+  return /* @__PURE__ */ React.createElement(Text, _extends$p({
     className: clsx("recharts-label", className)
   }, attrs, positionAttrs, {
     breakAll: textBreakAll
@@ -5119,13 +5119,13 @@ var parseLabel = function parseLabel2(label, viewBox) {
     return null;
   }
   if (label === true) {
-    return /* @__PURE__ */ React__default.createElement(Label, {
+    return /* @__PURE__ */ React.createElement(Label, {
       key: "label-implicit",
       viewBox
     });
   }
   if (isNumOrStr(label)) {
-    return /* @__PURE__ */ React__default.createElement(Label, {
+    return /* @__PURE__ */ React.createElement(Label, {
       key: "label-implicit",
       viewBox,
       value: label
@@ -5138,21 +5138,21 @@ var parseLabel = function parseLabel2(label, viewBox) {
         viewBox
       });
     }
-    return /* @__PURE__ */ React__default.createElement(Label, {
+    return /* @__PURE__ */ React.createElement(Label, {
       key: "label-implicit",
       content: label,
       viewBox
     });
   }
   if (isFunction(label)) {
-    return /* @__PURE__ */ React__default.createElement(Label, {
+    return /* @__PURE__ */ React.createElement(Label, {
       key: "label-implicit",
       content: label,
       viewBox
     });
   }
   if (isObject(label)) {
-    return /* @__PURE__ */ React__default.createElement(Label, _extends$p({
+    return /* @__PURE__ */ React.createElement(Label, _extends$p({
       viewBox
     }, label, {
       key: "label-implicit"
@@ -5309,14 +5309,14 @@ function LabelList(_ref) {
   if (!data || !data.length) {
     return null;
   }
-  return /* @__PURE__ */ React__default.createElement(Layer, {
+  return /* @__PURE__ */ React.createElement(Layer, {
     className: "recharts-label-list"
   }, data.map(function(entry, index) {
     var value = isNil(dataKey) ? valueAccessor(entry, index) : getValueByDataKey(entry && entry.payload, dataKey);
     var idProps = isNil(id) ? {} : {
       id: "".concat(id, "-").concat(index)
     };
-    return /* @__PURE__ */ React__default.createElement(Label, _extends$o({}, filterProps(entry, true), others, idProps, {
+    return /* @__PURE__ */ React.createElement(Label, _extends$o({}, filterProps(entry, true), others, idProps, {
       parentViewBox: entry.parentViewBox,
       value,
       textBreakAll,
@@ -5334,20 +5334,20 @@ function parseLabelList(label, data) {
     return null;
   }
   if (label === true) {
-    return /* @__PURE__ */ React__default.createElement(LabelList, {
+    return /* @__PURE__ */ React.createElement(LabelList, {
       key: "labelList-implicit",
       data
     });
   }
-  if (/* @__PURE__ */ React__default.isValidElement(label) || isFunction(label)) {
-    return /* @__PURE__ */ React__default.createElement(LabelList, {
+  if (/* @__PURE__ */ React.isValidElement(label) || isFunction(label)) {
+    return /* @__PURE__ */ React.createElement(LabelList, {
       key: "labelList-implicit",
       data,
       content: label
     });
   }
   if (isObject(label)) {
-    return /* @__PURE__ */ React__default.createElement(LabelList, _extends$o({
+    return /* @__PURE__ */ React.createElement(LabelList, _extends$o({
       data
     }, label, {
       key: "labelList-implicit"
@@ -5588,7 +5588,7 @@ var Sector = function Sector2(sectorProps) {
       endAngle
     });
   }
-  return /* @__PURE__ */ React__default.createElement("path", _extends$n({}, filterProps(props, true), {
+  return /* @__PURE__ */ React.createElement("path", _extends$n({}, filterProps(props, true), {
     className: layerClass,
     d: path,
     role: "img"
@@ -5939,12 +5939,12 @@ var Rectangle = function Rectangle2(rectangleProps) {
   }
   var layerClass = clsx("recharts-rectangle", className);
   if (!isUpdateAnimationActive) {
-    return /* @__PURE__ */ React__default.createElement("path", _extends$l({}, filterProps(props, true), {
+    return /* @__PURE__ */ React.createElement("path", _extends$l({}, filterProps(props, true), {
       className: layerClass,
       d: getRectanglePath(x, y, width, height, radius)
     }));
   }
-  return /* @__PURE__ */ React__default.createElement(Animate, {
+  return /* @__PURE__ */ React.createElement(Animate, {
     canBegin: totalLength > 0,
     from: {
       width,
@@ -5963,7 +5963,7 @@ var Rectangle = function Rectangle2(rectangleProps) {
     isActive: isUpdateAnimationActive
   }, function(_ref) {
     var currWidth = _ref.width, currHeight = _ref.height, currX = _ref.x, currY = _ref.y;
-    return /* @__PURE__ */ React__default.createElement(Animate, {
+    return /* @__PURE__ */ React.createElement(Animate, {
       canBegin: totalLength > 0,
       from: "0px ".concat(totalLength === -1 ? 1 : totalLength, "px"),
       to: "".concat(totalLength, "px 0px"),
@@ -5972,7 +5972,7 @@ var Rectangle = function Rectangle2(rectangleProps) {
       duration: animationDuration,
       isActive: isAnimationActive,
       easing: animationEasing
-    }, /* @__PURE__ */ React__default.createElement("path", _extends$l({}, filterProps(props, true), {
+    }, /* @__PURE__ */ React.createElement("path", _extends$l({}, filterProps(props, true), {
       className: layerClass,
       d: getRectanglePath(currX, currY, currWidth, currHeight, radius),
       ref: pathRef
@@ -6093,22 +6093,22 @@ var Polygon = function Polygon2(props) {
   if (baseLinePoints && baseLinePoints.length) {
     var hasStroke = others.stroke && others.stroke !== "none";
     var rangePath = getRanglePath(points, baseLinePoints, connectNulls);
-    return /* @__PURE__ */ React__default.createElement("g", {
+    return /* @__PURE__ */ React.createElement("g", {
       className: layerClass
-    }, /* @__PURE__ */ React__default.createElement("path", _extends$k({}, filterProps(others, true), {
+    }, /* @__PURE__ */ React.createElement("path", _extends$k({}, filterProps(others, true), {
       fill: rangePath.slice(-1) === "Z" ? others.fill : "none",
       stroke: "none",
       d: rangePath
-    })), hasStroke ? /* @__PURE__ */ React__default.createElement("path", _extends$k({}, filterProps(others, true), {
+    })), hasStroke ? /* @__PURE__ */ React.createElement("path", _extends$k({}, filterProps(others, true), {
       fill: "none",
       d: getSinglePolygonPath(points, connectNulls)
-    })) : null, hasStroke ? /* @__PURE__ */ React__default.createElement("path", _extends$k({}, filterProps(others, true), {
+    })) : null, hasStroke ? /* @__PURE__ */ React.createElement("path", _extends$k({}, filterProps(others, true), {
       fill: "none",
       d: getSinglePolygonPath(baseLinePoints, connectNulls)
     })) : null);
   }
   var singlePath = getSinglePolygonPath(points, connectNulls);
-  return /* @__PURE__ */ React__default.createElement("path", _extends$k({}, filterProps(others, true), {
+  return /* @__PURE__ */ React.createElement("path", _extends$k({}, filterProps(others, true), {
     fill: singlePath.slice(-1) === "Z" ? others.fill : "none",
     className: layerClass,
     d: singlePath
@@ -6250,7 +6250,7 @@ var Cross = function Cross2(_ref) {
   if (!isNumber(x) || !isNumber(y) || !isNumber(width) || !isNumber(height) || !isNumber(top) || !isNumber(left)) {
     return null;
   }
-  return /* @__PURE__ */ React__default.createElement("path", _extends$i({}, filterProps(props, true), {
+  return /* @__PURE__ */ React.createElement("path", _extends$i({}, filterProps(props, true), {
     className: clsx("recharts-cross", className),
     d: getPath2(x, y, width, height, top, left)
   }));
@@ -6369,12 +6369,12 @@ var PolarAngles = function PolarAngles2(props) {
   var polarAnglesProps = _objectSpread$k({
     stroke: "#ccc"
   }, filterProps(props, false));
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-polar-grid-angle"
   }, polarAngles.map(function(entry) {
     var start = polarToCartesian(cx, cy, innerRadius, entry);
     var end = polarToCartesian(cx, cy, outerRadius, entry);
-    return /* @__PURE__ */ React__default.createElement("line", _extends$h({}, polarAnglesProps, {
+    return /* @__PURE__ */ React.createElement("line", _extends$h({}, polarAnglesProps, {
       key: "line-".concat(entry),
       x1: start.x,
       y1: start.y,
@@ -6390,7 +6390,7 @@ var ConcentricCircle = function ConcentricCircle2(props) {
   }, filterProps(props, false)), {}, {
     fill: "none"
   });
-  return /* @__PURE__ */ React__default.createElement("circle", _extends$h({}, concentricCircleProps, {
+  return /* @__PURE__ */ React.createElement("circle", _extends$h({}, concentricCircleProps, {
     className: clsx("recharts-polar-grid-concentric-circle", props.className),
     key: "circle-".concat(index),
     cx,
@@ -6405,7 +6405,7 @@ var ConcentricPolygon = function ConcentricPolygon2(props) {
   }, filterProps(props, false)), {}, {
     fill: "none"
   });
-  return /* @__PURE__ */ React__default.createElement("path", _extends$h({}, concentricPolygonProps, {
+  return /* @__PURE__ */ React.createElement("path", _extends$h({}, concentricPolygonProps, {
     className: clsx("recharts-polar-grid-concentric-polygon", props.className),
     key: "path-".concat(index),
     d: getPolygonPath(radius, props.cx, props.cy, props.polarAngles)
@@ -6416,17 +6416,17 @@ var ConcentricPath = function ConcentricPath2(props) {
   if (!polarRadius || !polarRadius.length) {
     return null;
   }
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-polar-grid-concentric"
   }, polarRadius.map(function(entry, i) {
     var key = i;
-    if (gridType === "circle") return /* @__PURE__ */ React__default.createElement(ConcentricCircle, _extends$h({
+    if (gridType === "circle") return /* @__PURE__ */ React.createElement(ConcentricCircle, _extends$h({
       key
     }, props, {
       radius: entry,
       index: i
     }));
-    return /* @__PURE__ */ React__default.createElement(ConcentricPolygon, _extends$h({
+    return /* @__PURE__ */ React.createElement(ConcentricPolygon, _extends$h({
       key
     }, props, {
       radius: entry,
@@ -6439,16 +6439,16 @@ var PolarGrid = function PolarGrid2(_ref) {
   if (outerRadius <= 0) {
     return null;
   }
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-polar-grid"
-  }, /* @__PURE__ */ React__default.createElement(PolarAngles, _extends$h({
+  }, /* @__PURE__ */ React.createElement(PolarAngles, _extends$h({
     cx,
     cy,
     innerRadius,
     outerRadius,
     gridType,
     radialLines
-  }, props)), /* @__PURE__ */ React__default.createElement(ConcentricPath, _extends$h({
+  }, props)), /* @__PURE__ */ React.createElement(ConcentricPath, _extends$h({
     cx,
     cy,
     innerRadius,
@@ -6693,7 +6693,7 @@ var PolarRadiusAxis = /* @__PURE__ */ (function(_PureComponent) {
         x2: point1.x,
         y2: point1.y
       });
-      return /* @__PURE__ */ React__default.createElement("line", _extends$g({
+      return /* @__PURE__ */ React.createElement("line", _extends$g({
         className: "recharts-polar-radius-axis-line"
       }, props));
     }
@@ -6718,12 +6718,12 @@ var PolarRadiusAxis = /* @__PURE__ */ (function(_PureComponent) {
         }, coord), {}, {
           payload: entry
         });
-        return /* @__PURE__ */ React__default.createElement(Layer, _extends$g({
+        return /* @__PURE__ */ React.createElement(Layer, _extends$g({
           className: clsx("recharts-polar-radius-axis-tick", getTickClassName(tick)),
           key: "tick-".concat(entry.coordinate)
         }, adaptEventsOfChild(_this.props, entry, i)), PolarRadiusAxis2.renderTickItem(tick, tickProps, tickFormatter ? tickFormatter(entry.value, i) : entry.value));
       });
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-polar-radius-axis-ticks"
       }, items);
     }
@@ -6734,7 +6734,7 @@ var PolarRadiusAxis = /* @__PURE__ */ (function(_PureComponent) {
       if (!ticks || !ticks.length) {
         return null;
       }
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: clsx("recharts-polar-radius-axis", this.props.className)
       }, axisLine && this.renderAxisLine(), tick && this.renderTicks(), Label.renderCallByParent(this.props, this.getViewBox()));
     }
@@ -6742,12 +6742,12 @@ var PolarRadiusAxis = /* @__PURE__ */ (function(_PureComponent) {
     key: "renderTickItem",
     value: function renderTickItem(option, props, value) {
       var tickItem;
-      if (/* @__PURE__ */ React__default.isValidElement(option)) {
-        tickItem = /* @__PURE__ */ React__default.cloneElement(option, props);
+      if (/* @__PURE__ */ React.isValidElement(option)) {
+        tickItem = /* @__PURE__ */ React.cloneElement(option, props);
       } else if (isFunction(option)) {
         tickItem = option(props);
       } else {
-        tickItem = /* @__PURE__ */ React__default.createElement(Text, _extends$g({}, props, {
+        tickItem = /* @__PURE__ */ React.createElement(Text, _extends$g({}, props, {
           className: "recharts-polar-radius-axis-tick-value"
         }), value);
       }
@@ -6965,7 +6965,7 @@ var PolarAngleAxis = /* @__PURE__ */ (function(_PureComponent) {
         fill: "none"
       }, filterProps(axisLine, false));
       if (axisLineType === "circle") {
-        return /* @__PURE__ */ React__default.createElement(Dot, _extends$f({
+        return /* @__PURE__ */ React.createElement(Dot, _extends$f({
           className: "recharts-polar-angle-axis-line"
         }, props, {
           cx,
@@ -6977,7 +6977,7 @@ var PolarAngleAxis = /* @__PURE__ */ (function(_PureComponent) {
       var points = ticks.map(function(entry) {
         return polarToCartesian(cx, cy, radius, entry.coordinate);
       });
-      return /* @__PURE__ */ React__default.createElement(Polygon, _extends$f({
+      return /* @__PURE__ */ React.createElement(Polygon, _extends$f({
         className: "recharts-polar-angle-axis-line"
       }, props, {
         points
@@ -7007,14 +7007,14 @@ var PolarAngleAxis = /* @__PURE__ */ (function(_PureComponent) {
           x: lineCoord.x2,
           y: lineCoord.y2
         });
-        return /* @__PURE__ */ React__default.createElement(Layer, _extends$f({
+        return /* @__PURE__ */ React.createElement(Layer, _extends$f({
           className: clsx("recharts-polar-angle-axis-tick", getTickClassName(tick)),
           key: "tick-".concat(entry.coordinate)
-        }, adaptEventsOfChild(_this.props, entry, i)), tickLine && /* @__PURE__ */ React__default.createElement("line", _extends$f({
+        }, adaptEventsOfChild(_this.props, entry, i)), tickLine && /* @__PURE__ */ React.createElement("line", _extends$f({
           className: "recharts-polar-angle-axis-tick-line"
         }, tickLineProps, lineCoord)), tick && PolarAngleAxis2.renderTickItem(tick, tickProps, tickFormatter ? tickFormatter(entry.value, i) : entry.value));
       });
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-polar-angle-axis-ticks"
       }, items);
     }
@@ -7025,7 +7025,7 @@ var PolarAngleAxis = /* @__PURE__ */ (function(_PureComponent) {
       if (radius <= 0 || !ticks || !ticks.length) {
         return null;
       }
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: clsx("recharts-polar-angle-axis", this.props.className)
       }, axisLine && this.renderAxisLine(), this.renderTicks());
     }
@@ -7033,12 +7033,12 @@ var PolarAngleAxis = /* @__PURE__ */ (function(_PureComponent) {
     key: "renderTickItem",
     value: function renderTickItem(option, props, value) {
       var tickItem;
-      if (/* @__PURE__ */ React__default.isValidElement(option)) {
-        tickItem = /* @__PURE__ */ React__default.cloneElement(option, props);
+      if (/* @__PURE__ */ React.isValidElement(option)) {
+        tickItem = /* @__PURE__ */ React.cloneElement(option, props);
       } else if (isFunction(option)) {
         tickItem = option(props);
       } else {
-        tickItem = /* @__PURE__ */ React__default.createElement(Text, _extends$f({}, props, {
+        tickItem = /* @__PURE__ */ React.createElement(Text, _extends$f({}, props, {
           className: "recharts-polar-angle-axis-tick-value"
         }), value);
       }
@@ -7212,12 +7212,12 @@ var Trapezoid = function Trapezoid2(props) {
   }
   var layerClass = clsx("recharts-trapezoid", className);
   if (!isUpdateAnimationActive) {
-    return /* @__PURE__ */ React__default.createElement("g", null, /* @__PURE__ */ React__default.createElement("path", _extends$e({}, filterProps(trapezoidProps, true), {
+    return /* @__PURE__ */ React.createElement("g", null, /* @__PURE__ */ React.createElement("path", _extends$e({}, filterProps(trapezoidProps, true), {
       className: layerClass,
       d: getTrapezoidPath(x, y, upperWidth, lowerWidth, height)
     })));
   }
-  return /* @__PURE__ */ React__default.createElement(Animate, {
+  return /* @__PURE__ */ React.createElement(Animate, {
     canBegin: totalLength > 0,
     from: {
       upperWidth: 0,
@@ -7238,7 +7238,7 @@ var Trapezoid = function Trapezoid2(props) {
     isActive: isUpdateAnimationActive
   }, function(_ref) {
     var currUpperWidth = _ref.upperWidth, currLowerWidth = _ref.lowerWidth, currHeight = _ref.height, currX = _ref.x, currY = _ref.y;
-    return /* @__PURE__ */ React__default.createElement(Animate, {
+    return /* @__PURE__ */ React.createElement(Animate, {
       canBegin: totalLength > 0,
       from: "0px ".concat(totalLength === -1 ? 1 : totalLength, "px"),
       to: "".concat(totalLength, "px 0px"),
@@ -7246,7 +7246,7 @@ var Trapezoid = function Trapezoid2(props) {
       begin: animationBegin,
       duration: animationDuration,
       easing: animationEasing
-    }, /* @__PURE__ */ React__default.createElement("path", _extends$e({}, filterProps(trapezoidProps, true), {
+    }, /* @__PURE__ */ React.createElement("path", _extends$e({}, filterProps(trapezoidProps, true), {
       className: layerClass,
       d: getTrapezoidPath(currX, currY, currUpperWidth, currLowerWidth, currHeight),
       ref: pathRef
@@ -7342,14 +7342,14 @@ function ShapeSelector(_ref) {
   var shapeType = _ref.shapeType, elementProps = _ref.elementProps;
   switch (shapeType) {
     case "rectangle":
-      return /* @__PURE__ */ React__default.createElement(Rectangle, elementProps);
+      return /* @__PURE__ */ React.createElement(Rectangle, elementProps);
     case "trapezoid":
-      return /* @__PURE__ */ React__default.createElement(Trapezoid, elementProps);
+      return /* @__PURE__ */ React.createElement(Trapezoid, elementProps);
     case "sector":
-      return /* @__PURE__ */ React__default.createElement(Sector, elementProps);
+      return /* @__PURE__ */ React.createElement(Sector, elementProps);
     case "symbols":
       if (isSymbolsProps(shapeType)) {
-        return /* @__PURE__ */ React__default.createElement(Symbols, elementProps);
+        return /* @__PURE__ */ React.createElement(Symbols, elementProps);
       }
       break;
     default:
@@ -7371,19 +7371,19 @@ function Shape(_ref2) {
     shape = option(props);
   } else if (isPlainObject(option) && !isBoolean(option)) {
     var nextProps = propTransformer(option, props);
-    shape = /* @__PURE__ */ React__default.createElement(ShapeSelector, {
+    shape = /* @__PURE__ */ React.createElement(ShapeSelector, {
       shapeType,
       elementProps: nextProps
     });
   } else {
     var elementProps = props;
-    shape = /* @__PURE__ */ React__default.createElement(ShapeSelector, {
+    shape = /* @__PURE__ */ React.createElement(ShapeSelector, {
       shapeType,
       elementProps
     });
   }
   if (isActive) {
-    return /* @__PURE__ */ React__default.createElement(Layer, {
+    return /* @__PURE__ */ React.createElement(Layer, {
       className: activeClassName
     }, shape);
   }
@@ -7551,7 +7551,7 @@ function typeGuardSectorProps(option, props) {
   });
 }
 function RadialBarSector(props) {
-  return /* @__PURE__ */ React__default.createElement(Shape, _extends$d({
+  return /* @__PURE__ */ React.createElement(Shape, _extends$d({
     shapeType: "sector",
     propTransformer: typeGuardSectorProps
   }, props));
@@ -7774,7 +7774,7 @@ var RadialBar = /* @__PURE__ */ (function(_PureComponent) {
           isActive,
           option: isActive ? activeShape : shape
         });
-        return /* @__PURE__ */ React__default.createElement(RadialBarSector, _extends$c({}, props, {
+        return /* @__PURE__ */ React.createElement(RadialBarSector, _extends$c({}, props, {
           key: "sector-".concat(i)
         }));
       });
@@ -7785,7 +7785,7 @@ var RadialBar = /* @__PURE__ */ (function(_PureComponent) {
       var _this3 = this;
       var _this$props3 = this.props, data = _this$props3.data, isAnimationActive = _this$props3.isAnimationActive, animationBegin = _this$props3.animationBegin, animationDuration = _this$props3.animationDuration, animationEasing = _this$props3.animationEasing, animationId = _this$props3.animationId;
       var prevData = this.state.prevData;
-      return /* @__PURE__ */ React__default.createElement(Animate, {
+      return /* @__PURE__ */ React.createElement(Animate, {
         begin: animationBegin,
         duration: animationDuration,
         isActive: isAnimationActive,
@@ -7817,7 +7817,7 @@ var RadialBar = /* @__PURE__ */ (function(_PureComponent) {
             endAngle: interpolator(t)
           });
         });
-        return /* @__PURE__ */ React__default.createElement(Layer, null, _this3.renderSectorsStatically(stepData));
+        return /* @__PURE__ */ React.createElement(Layer, null, _this3.renderSectorsStatically(stepData));
       });
     }
   }, {
@@ -7852,7 +7852,7 @@ var RadialBar = /* @__PURE__ */ (function(_PureComponent) {
           option: background,
           isActive: false
         });
-        return /* @__PURE__ */ React__default.createElement(RadialBarSector, _extends$c({}, props, {
+        return /* @__PURE__ */ React.createElement(RadialBarSector, _extends$c({}, props, {
           key: "sector-".concat(i)
         }));
       });
@@ -7866,11 +7866,11 @@ var RadialBar = /* @__PURE__ */ (function(_PureComponent) {
       }
       var isAnimationFinished = this.state.isAnimationFinished;
       var layerClass = clsx("recharts-area", className);
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: layerClass
-      }, background && /* @__PURE__ */ React__default.createElement(Layer, {
+      }, background && /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-radial-bar-background"
-      }, this.renderBackground(data)), /* @__PURE__ */ React__default.createElement(Layer, {
+      }, this.renderBackground(data)), /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-radial-bar-sectors"
       }, this.renderSectors()), (!isAnimationActive || isAnimationFinished) && LabelList.renderCallByParent(_objectSpread$e({}, this.props), data));
     }
@@ -8429,7 +8429,7 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
     key: "renderBackground",
     value: function renderBackground() {
       var _this$props6 = this.props, x = _this$props6.x, y = _this$props6.y, width = _this$props6.width, height = _this$props6.height, fill = _this$props6.fill, stroke = _this$props6.stroke;
-      return /* @__PURE__ */ React__default.createElement("rect", {
+      return /* @__PURE__ */ React.createElement("rect", {
         stroke,
         fill,
         x,
@@ -8446,7 +8446,7 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
       if (!chartElement) {
         return null;
       }
-      return /* @__PURE__ */ React__default.cloneElement(chartElement, {
+      return /* @__PURE__ */ React.cloneElement(chartElement, {
         x,
         y,
         width,
@@ -8469,7 +8469,7 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
         height
       });
       var ariaLabelBrush = ariaLabel || "Min value: ".concat((_data$startIndex = data[startIndex]) === null || _data$startIndex === void 0 ? void 0 : _data$startIndex.name, ", Max value: ").concat((_data$endIndex = data[endIndex]) === null || _data$endIndex === void 0 ? void 0 : _data$endIndex.name);
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         tabIndex: 0,
         role: "slider",
         "aria-label": ariaLabelBrush,
@@ -8508,7 +8508,7 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
       var _this$props9 = this.props, y = _this$props9.y, height = _this$props9.height, stroke = _this$props9.stroke, travellerWidth = _this$props9.travellerWidth;
       var x = Math.min(startX, endX) + travellerWidth;
       var width = Math.max(Math.abs(endX - startX) - travellerWidth, 0);
-      return /* @__PURE__ */ React__default.createElement("rect", {
+      return /* @__PURE__ */ React.createElement("rect", {
         className: "recharts-brush-slide",
         onMouseEnter: this.handleEnterSlideOrTraveller,
         onMouseLeave: this.handleLeaveSlideOrTraveller,
@@ -8536,14 +8536,14 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
         pointerEvents: "none",
         fill: stroke
       };
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-brush-texts"
-      }, /* @__PURE__ */ React__default.createElement(Text, _extends$b({
+      }, /* @__PURE__ */ React.createElement(Text, _extends$b({
         textAnchor: "end",
         verticalAnchor: "middle",
         x: Math.min(startX, endX) - offset,
         y: y + height / 2
-      }, attrs), this.getTextOfTick(startIndex)), /* @__PURE__ */ React__default.createElement(Text, _extends$b({
+      }, attrs), this.getTextOfTick(startIndex)), /* @__PURE__ */ React.createElement(Text, _extends$b({
         textAnchor: "start",
         verticalAnchor: "middle",
         x: Math.max(startX, endX) + travellerWidth + offset,
@@ -8559,9 +8559,9 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
         return null;
       }
       var layerClass = clsx("recharts-brush", className);
-      var isPanoramic = React__default.Children.count(children) === 1;
+      var isPanoramic = React.Children.count(children) === 1;
       var style = generatePrefixStyle("userSelect", "none");
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: layerClass,
         onMouseLeave: this.handleLeaveWrapper,
         onTouchMove: this.handleTouchMove,
@@ -8573,21 +8573,21 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
     value: function renderDefaultTraveller(props) {
       var x = props.x, y = props.y, width = props.width, height = props.height, stroke = props.stroke;
       var lineY = Math.floor(y + height / 2) - 1;
-      return /* @__PURE__ */ React__default.createElement(React__default.Fragment, null, /* @__PURE__ */ React__default.createElement("rect", {
+      return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("rect", {
         x,
         y,
         width,
         height,
         fill: stroke,
         stroke: "none"
-      }), /* @__PURE__ */ React__default.createElement("line", {
+      }), /* @__PURE__ */ React.createElement("line", {
         x1: x + 1,
         y1: lineY,
         x2: x + width - 1,
         y2: lineY,
         fill: "none",
         stroke: "#fff"
-      }), /* @__PURE__ */ React__default.createElement("line", {
+      }), /* @__PURE__ */ React.createElement("line", {
         x1: x + 1,
         y1: lineY + 2,
         x2: x + width - 1,
@@ -8600,8 +8600,8 @@ var Brush = /* @__PURE__ */ (function(_PureComponent) {
     key: "renderTraveller",
     value: function renderTraveller(option, props) {
       var rectangle;
-      if (/* @__PURE__ */ React__default.isValidElement(option)) {
-        rectangle = /* @__PURE__ */ React__default.cloneElement(option, props);
+      if (/* @__PURE__ */ React.isValidElement(option)) {
+        rectangle = /* @__PURE__ */ React.cloneElement(option, props);
       } else if (isFunction(option)) {
         rectangle = option(props);
       } else {
@@ -8807,7 +8807,7 @@ function typeguardBarRectangleProps(_ref, props) {
   });
 }
 function BarRectangle(props) {
-  return /* @__PURE__ */ React__default.createElement(Shape, _extends$a({
+  return /* @__PURE__ */ React.createElement(Shape, _extends$a({
     shapeType: "rectangle",
     propTransformer: typeguardBarRectangleProps,
     activeClassName: "recharts-active-bar"
@@ -9037,13 +9037,13 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
           onAnimationStart: _this2.handleAnimationStart,
           onAnimationEnd: _this2.handleAnimationEnd
         });
-        return /* @__PURE__ */ React__default.createElement(Layer, _extends$9({
+        return /* @__PURE__ */ React.createElement(Layer, _extends$9({
           className: "recharts-bar-rectangle"
         }, adaptEventsOfChild(_this2.props, entry, i), {
           // https://github.com/recharts/recharts/issues/5415
           // eslint-disable-next-line react/no-array-index-key
           key: "rectangle-".concat(entry === null || entry === void 0 ? void 0 : entry.x, "-").concat(entry === null || entry === void 0 ? void 0 : entry.y, "-").concat(entry === null || entry === void 0 ? void 0 : entry.value, "-").concat(i)
-        }), /* @__PURE__ */ React__default.createElement(BarRectangle, props));
+        }), /* @__PURE__ */ React.createElement(BarRectangle, props));
       });
     }
   }, {
@@ -9052,7 +9052,7 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
       var _this3 = this;
       var _this$props2 = this.props, data = _this$props2.data, layout = _this$props2.layout, isAnimationActive = _this$props2.isAnimationActive, animationBegin = _this$props2.animationBegin, animationDuration = _this$props2.animationDuration, animationEasing = _this$props2.animationEasing, animationId = _this$props2.animationId;
       var prevData = this.state.prevData;
-      return /* @__PURE__ */ React__default.createElement(Animate, {
+      return /* @__PURE__ */ React.createElement(Animate, {
         begin: animationBegin,
         duration: animationDuration,
         isActive: isAnimationActive,
@@ -9096,7 +9096,7 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
             width: w
           });
         });
-        return /* @__PURE__ */ React__default.createElement(Layer, null, _this3.renderRectanglesStatically(stepData));
+        return /* @__PURE__ */ React.createElement(Layer, null, _this3.renderRectanglesStatically(stepData));
       });
     }
   }, {
@@ -9130,7 +9130,7 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
           index: i,
           className: "recharts-bar-background-rectangle"
         });
-        return /* @__PURE__ */ React__default.createElement(BarRectangle, _extends$9({
+        return /* @__PURE__ */ React.createElement(BarRectangle, _extends$9({
           key: "background-bar-".concat(i),
           option: _this4.props.background,
           isActive: i === activeIndex
@@ -9161,8 +9161,8 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
       var errorBarProps = {
         clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null
       };
-      return /* @__PURE__ */ React__default.createElement(Layer, errorBarProps, errorBarItems.map(function(item) {
-        return /* @__PURE__ */ React__default.cloneElement(item, {
+      return /* @__PURE__ */ React.createElement(Layer, errorBarProps, errorBarItems.map(function(item) {
+        return /* @__PURE__ */ React.cloneElement(item, {
           key: "error-bar-".concat(clipPathId, "-").concat(item.props.dataKey),
           data,
           xAxis,
@@ -9186,16 +9186,16 @@ var Bar = /* @__PURE__ */ (function(_PureComponent) {
       var needClipY = yAxis && yAxis.allowDataOverflow;
       var needClip = needClipX || needClipY;
       var clipPathId = isNil(id) ? this.id : id;
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: layerClass
-      }, needClipX || needClipY ? /* @__PURE__ */ React__default.createElement("defs", null, /* @__PURE__ */ React__default.createElement("clipPath", {
+      }, needClipX || needClipY ? /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("clipPath", {
         id: "clipPath-".concat(clipPathId)
-      }, /* @__PURE__ */ React__default.createElement("rect", {
+      }, /* @__PURE__ */ React.createElement("rect", {
         x: needClipX ? left : left - width / 2,
         y: needClipY ? top : top - height / 2,
         width: needClipX ? width : width * 2,
         height: needClipY ? height : height * 2
-      }))) : null, /* @__PURE__ */ React__default.createElement(Layer, {
+      }))) : null, /* @__PURE__ */ React.createElement(Layer, {
         className: "recharts-bar-rectangles",
         clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null
       }, background ? this.renderBackground() : null, this.renderRectangles()), this.renderErrorBar(needClip, clipPathId), (!isAnimationActive || isAnimationFinished) && LabelList.renderCallByParent(this.props, data));
@@ -9638,19 +9638,19 @@ var ChartWidthContext = /* @__PURE__ */ reactExports.createContext(0);
 var ChartLayoutContextProvider = function ChartLayoutContextProvider2(props) {
   var _props$state = props.state, xAxisMap = _props$state.xAxisMap, yAxisMap = _props$state.yAxisMap, offset = _props$state.offset, clipPathId = props.clipPathId, children = props.children, width = props.width, height = props.height;
   var viewBox = calculateViewBox(offset);
-  return /* @__PURE__ */ React__default.createElement(XAxisContext.Provider, {
+  return /* @__PURE__ */ React.createElement(XAxisContext.Provider, {
     value: xAxisMap
-  }, /* @__PURE__ */ React__default.createElement(YAxisContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(YAxisContext.Provider, {
     value: yAxisMap
-  }, /* @__PURE__ */ React__default.createElement(OffsetContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(OffsetContext.Provider, {
     value: offset
-  }, /* @__PURE__ */ React__default.createElement(ViewBoxContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(ViewBoxContext.Provider, {
     value: viewBox
-  }, /* @__PURE__ */ React__default.createElement(ClipPathIdContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(ClipPathIdContext.Provider, {
     value: clipPathId
-  }, /* @__PURE__ */ React__default.createElement(ChartHeightContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(ChartHeightContext.Provider, {
     value: height
-  }, /* @__PURE__ */ React__default.createElement(ChartWidthContext.Provider, {
+  }, /* @__PURE__ */ React.createElement(ChartWidthContext.Provider, {
     value: width
   }, children)))))));
 };
@@ -9871,12 +9871,12 @@ function _extends$8() {
 }
 var renderLine = function renderLine2(option, props) {
   var line;
-  if (/* @__PURE__ */ React__default.isValidElement(option)) {
-    line = /* @__PURE__ */ React__default.cloneElement(option, props);
+  if (/* @__PURE__ */ React.isValidElement(option)) {
+    line = /* @__PURE__ */ React.cloneElement(option, props);
   } else if (isFunction(option)) {
     line = option(props);
   } else {
-    line = /* @__PURE__ */ React__default.createElement("line", _extends$8({}, props, {
+    line = /* @__PURE__ */ React.createElement("line", _extends$8({}, props, {
       className: "recharts-reference-line-line"
     }));
   }
@@ -9965,7 +9965,7 @@ function ReferenceLineImpl(props) {
     x2,
     y2
   });
-  return /* @__PURE__ */ React__default.createElement(Layer, {
+  return /* @__PURE__ */ React.createElement(Layer, {
     className: clsx("recharts-reference-line", className)
   }, renderLine(shape, lineProps), Label.renderCallByParent(props, rectWithCoords({
     x1,
@@ -9983,10 +9983,10 @@ var ReferenceLine = /* @__PURE__ */ (function(_React$Component) {
   return _createClass$8(ReferenceLine2, [{
     key: "render",
     value: function render() {
-      return /* @__PURE__ */ React__default.createElement(ReferenceLineImpl, this.props);
+      return /* @__PURE__ */ React.createElement(ReferenceLineImpl, this.props);
     }
   }]);
-})(React__default.Component);
+})(React.Component);
 _defineProperty$b(ReferenceLine, "displayName", "ReferenceLine");
 _defineProperty$b(ReferenceLine, "defaultProps", {
   isFront: false,
@@ -10178,7 +10178,7 @@ var ReferenceDot = /* @__PURE__ */ (function(_React$Component) {
         cx,
         cy
       });
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: clsx("recharts-reference-dot", className)
       }, ReferenceDot2.renderDot(shape, dotProps), Label.renderCallByParent(this.props, {
         x: cx - r,
@@ -10188,7 +10188,7 @@ var ReferenceDot = /* @__PURE__ */ (function(_React$Component) {
       }));
     }
   }]);
-})(React__default.Component);
+})(React.Component);
 _defineProperty$a(ReferenceDot, "displayName", "ReferenceDot");
 _defineProperty$a(ReferenceDot, "defaultProps", {
   isFront: false,
@@ -10203,12 +10203,12 @@ _defineProperty$a(ReferenceDot, "defaultProps", {
 });
 _defineProperty$a(ReferenceDot, "renderDot", function(option, props) {
   var dot;
-  if (/* @__PURE__ */ React__default.isValidElement(option)) {
-    dot = /* @__PURE__ */ React__default.cloneElement(option, props);
+  if (/* @__PURE__ */ React.isValidElement(option)) {
+    dot = /* @__PURE__ */ React.cloneElement(option, props);
   } else if (isFunction(option)) {
     dot = option(props);
   } else {
-    dot = /* @__PURE__ */ React__default.createElement(Dot, _extends$7({}, props, {
+    dot = /* @__PURE__ */ React.createElement(Dot, _extends$7({}, props, {
       cx: props.cx,
       cy: props.cy,
       className: "recharts-reference-dot-dot"
@@ -10401,14 +10401,14 @@ var ReferenceArea = /* @__PURE__ */ (function(_React$Component) {
         return null;
       }
       var clipPath = ifOverflowMatches(this.props, "hidden") ? "url(#".concat(clipPathId, ")") : void 0;
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: clsx("recharts-reference-area", className)
       }, ReferenceArea2.renderRect(shape, _objectSpread$6(_objectSpread$6({
         clipPath
       }, filterProps(this.props, true)), rect)), Label.renderCallByParent(this.props, rect));
     }
   }]);
-})(React__default.Component);
+})(React.Component);
 _defineProperty$9(ReferenceArea, "displayName", "ReferenceArea");
 _defineProperty$9(ReferenceArea, "defaultProps", {
   isFront: false,
@@ -10423,12 +10423,12 @@ _defineProperty$9(ReferenceArea, "defaultProps", {
 });
 _defineProperty$9(ReferenceArea, "renderRect", function(option, props) {
   var rect;
-  if (/* @__PURE__ */ React__default.isValidElement(option)) {
-    rect = /* @__PURE__ */ React__default.cloneElement(option, props);
+  if (/* @__PURE__ */ React.isValidElement(option)) {
+    rect = /* @__PURE__ */ React.cloneElement(option, props);
   } else if (isFunction(option)) {
     rect = option(props);
   } else {
-    rect = /* @__PURE__ */ React__default.createElement(Rectangle, _extends$6({}, props, {
+    rect = /* @__PURE__ */ React.createElement(Rectangle, _extends$6({}, props, {
       className: "recharts-reference-area-rect"
     }));
   }
@@ -11014,7 +11014,7 @@ var CartesianAxis = /* @__PURE__ */ (function(_Component) {
           y2: y + height
         });
       }
-      return /* @__PURE__ */ React__default.createElement("line", _extends$5({}, props, {
+      return /* @__PURE__ */ React.createElement("line", _extends$5({}, props, {
         className: clsx("recharts-cartesian-axis-line", get(axisLine, "className"))
       }));
     }
@@ -11055,14 +11055,14 @@ var CartesianAxis = /* @__PURE__ */ (function(_Component) {
             visibleTicksCount: finalTicks.length,
             tickFormatter
           });
-          return /* @__PURE__ */ React__default.createElement(Layer, _extends$5({
+          return /* @__PURE__ */ React.createElement(Layer, _extends$5({
             className: "recharts-cartesian-axis-tick",
             key: "tick-".concat(entry.value, "-").concat(entry.coordinate, "-").concat(entry.tickCoord)
-          }, adaptEventsOfChild(_this2.props, entry, i)), tickLine && /* @__PURE__ */ React__default.createElement("line", _extends$5({}, tickLineProps, lineCoord, {
+          }, adaptEventsOfChild(_this2.props, entry, i)), tickLine && /* @__PURE__ */ React.createElement("line", _extends$5({}, tickLineProps, lineCoord, {
             className: clsx("recharts-cartesian-axis-tick-line", get(tickLine, "className"))
           })), tick && CartesianAxis2.renderTickItem(tick, tickProps, "".concat(isFunction(tickFormatter) ? tickFormatter(entry.value, i) : entry.value).concat(unit || "")));
         });
-        return /* @__PURE__ */ React__default.createElement("g", {
+        return /* @__PURE__ */ React.createElement("g", {
           className: "recharts-cartesian-axis-ticks"
         }, items);
       }
@@ -11083,7 +11083,7 @@ var CartesianAxis = /* @__PURE__ */ (function(_Component) {
       if (width <= 0 || height <= 0 || !finalTicks || !finalTicks.length) {
         return null;
       }
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: clsx("recharts-cartesian-axis", className),
         ref: function ref(_ref2) {
           _this3.layerReference = _ref2;
@@ -11095,8 +11095,8 @@ var CartesianAxis = /* @__PURE__ */ (function(_Component) {
     value: function renderTickItem(option, props, value) {
       var tickItem;
       var combinedClassName = clsx(props.className, "recharts-cartesian-axis-tick-value");
-      if (/* @__PURE__ */ React__default.isValidElement(option)) {
-        tickItem = /* @__PURE__ */ React__default.cloneElement(option, _objectSpread$4(_objectSpread$4({}, props), {}, {
+      if (/* @__PURE__ */ React.isValidElement(option)) {
+        tickItem = /* @__PURE__ */ React.cloneElement(option, _objectSpread$4(_objectSpread$4({}, props), {}, {
           className: combinedClassName
         }));
       } else if (isFunction(option)) {
@@ -11104,7 +11104,7 @@ var CartesianAxis = /* @__PURE__ */ (function(_Component) {
           className: combinedClassName
         }));
       } else {
-        tickItem = /* @__PURE__ */ React__default.createElement(Text, _extends$5({}, props, {
+        tickItem = /* @__PURE__ */ React.createElement(Text, _extends$5({}, props, {
           className: "recharts-cartesian-axis-tick-value"
         }), value);
       }
@@ -11238,7 +11238,7 @@ var Background = function Background2(props) {
     return null;
   }
   var fillOpacity = props.fillOpacity, x = props.x, y = props.y, width = props.width, height = props.height, ry = props.ry;
-  return /* @__PURE__ */ React__default.createElement("rect", {
+  return /* @__PURE__ */ React.createElement("rect", {
     x,
     y,
     ry,
@@ -11252,8 +11252,8 @@ var Background = function Background2(props) {
 };
 function renderLineItem(option, props) {
   var lineItem;
-  if (/* @__PURE__ */ React__default.isValidElement(option)) {
-    lineItem = /* @__PURE__ */ React__default.cloneElement(option, props);
+  if (/* @__PURE__ */ React.isValidElement(option)) {
+    lineItem = /* @__PURE__ */ React.cloneElement(option, props);
   } else if (isFunction(option)) {
     lineItem = option(props);
   } else {
@@ -11261,7 +11261,7 @@ function renderLineItem(option, props) {
     var _filterProps = filterProps(others, false);
     _filterProps.offset;
     var restOfFilteredProps = _objectWithoutProperties$2(_filterProps, _excluded2$2);
-    lineItem = /* @__PURE__ */ React__default.createElement("line", _extends$4({}, restOfFilteredProps, {
+    lineItem = /* @__PURE__ */ React.createElement("line", _extends$4({}, restOfFilteredProps, {
       x1,
       y1,
       x2,
@@ -11288,7 +11288,7 @@ function HorizontalGridLines(props) {
     });
     return renderLineItem(horizontal, lineItemProps);
   });
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-cartesian-grid-horizontal"
   }, items);
 }
@@ -11308,7 +11308,7 @@ function VerticalGridLines(props) {
     });
     return renderLineItem(vertical, lineItemProps);
   });
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-cartesian-grid-vertical"
   }, items);
 }
@@ -11332,7 +11332,7 @@ function HorizontalStripes(props) {
       return null;
     }
     var colorIndex = i % horizontalFill.length;
-    return /* @__PURE__ */ React__default.createElement("rect", {
+    return /* @__PURE__ */ React.createElement("rect", {
       key: "react-".concat(i),
       y: entry,
       x,
@@ -11344,7 +11344,7 @@ function HorizontalStripes(props) {
       className: "recharts-cartesian-grid-bg"
     });
   });
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-cartesian-gridstripes-horizontal"
   }, items);
 }
@@ -11368,7 +11368,7 @@ function VerticalStripes(props) {
       return null;
     }
     var colorIndex = i % verticalFill.length;
-    return /* @__PURE__ */ React__default.createElement("rect", {
+    return /* @__PURE__ */ React.createElement("rect", {
       key: "react-".concat(i),
       x: entry,
       y,
@@ -11380,7 +11380,7 @@ function VerticalStripes(props) {
       className: "recharts-cartesian-grid-bg"
     });
   });
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-cartesian-gridstripes-vertical"
   }, items);
 }
@@ -11473,9 +11473,9 @@ function CartesianGrid(props) {
       verticalPoints = _generatorResult;
     }
   }
-  return /* @__PURE__ */ React__default.createElement("g", {
+  return /* @__PURE__ */ React.createElement("g", {
     className: "recharts-cartesian-grid"
-  }, /* @__PURE__ */ React__default.createElement(Background, {
+  }, /* @__PURE__ */ React.createElement(Background, {
     fill: propsIncludingDefaults.fill,
     fillOpacity: propsIncludingDefaults.fillOpacity,
     x: propsIncludingDefaults.x,
@@ -11483,19 +11483,19 @@ function CartesianGrid(props) {
     width: propsIncludingDefaults.width,
     height: propsIncludingDefaults.height,
     ry: propsIncludingDefaults.ry
-  }), /* @__PURE__ */ React__default.createElement(HorizontalGridLines, _extends$4({}, propsIncludingDefaults, {
+  }), /* @__PURE__ */ React.createElement(HorizontalGridLines, _extends$4({}, propsIncludingDefaults, {
     offset,
     horizontalPoints,
     xAxis,
     yAxis
-  })), /* @__PURE__ */ React__default.createElement(VerticalGridLines, _extends$4({}, propsIncludingDefaults, {
+  })), /* @__PURE__ */ React.createElement(VerticalGridLines, _extends$4({}, propsIncludingDefaults, {
     offset,
     verticalPoints,
     xAxis,
     yAxis
-  })), /* @__PURE__ */ React__default.createElement(HorizontalStripes, _extends$4({}, propsIncludingDefaults, {
+  })), /* @__PURE__ */ React.createElement(HorizontalStripes, _extends$4({}, propsIncludingDefaults, {
     horizontalPoints
-  })), /* @__PURE__ */ React__default.createElement(VerticalStripes, _extends$4({}, propsIncludingDefaults, {
+  })), /* @__PURE__ */ React.createElement(VerticalStripes, _extends$4({}, propsIncludingDefaults, {
     verticalPoints
   })));
 }
@@ -11724,7 +11724,7 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
       var dotsProps = {
         clipPath: needClip ? "url(#clipPath-".concat(clipDot ? "" : "dots-").concat(clipPathId, ")") : null
       };
-      return /* @__PURE__ */ React__default.createElement(Layer, _extends$3({
+      return /* @__PURE__ */ React.createElement(Layer, _extends$3({
         className: "recharts-area-dots"
       }, dotsProps), dots);
     }
@@ -11746,7 +11746,7 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
         })), maxY);
       }
       if (isNumber(maxY)) {
-        return /* @__PURE__ */ React__default.createElement("rect", {
+        return /* @__PURE__ */ React.createElement("rect", {
           x: startX < endX ? startX : startX - width,
           y: 0,
           width,
@@ -11773,7 +11773,7 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
         })), maxX);
       }
       if (isNumber(maxX)) {
-        return /* @__PURE__ */ React__default.createElement("rect", {
+        return /* @__PURE__ */ React.createElement("rect", {
           x: 0,
           y: startY < endY ? startY : startY - height,
           width: maxX + (strokeWidth ? parseInt("".concat(strokeWidth), 10) : 1),
@@ -11797,9 +11797,9 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
       var _this$props4 = this.props, layout = _this$props4.layout, type = _this$props4.type, stroke = _this$props4.stroke, connectNulls = _this$props4.connectNulls, isRange = _this$props4.isRange;
       _this$props4.ref;
       var others = _objectWithoutProperties$1(_this$props4, _excluded$1);
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         clipPath: needClip ? "url(#clipPath-".concat(clipPathId, ")") : null
-      }, /* @__PURE__ */ React__default.createElement(Curve, _extends$3({}, filterProps(others, true), {
+      }, /* @__PURE__ */ React.createElement(Curve, _extends$3({}, filterProps(others, true), {
         points,
         connectNulls,
         type,
@@ -11807,14 +11807,14 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
         layout,
         stroke: "none",
         className: "recharts-area-area"
-      })), stroke !== "none" && /* @__PURE__ */ React__default.createElement(Curve, _extends$3({}, filterProps(this.props, false), {
+      })), stroke !== "none" && /* @__PURE__ */ React.createElement(Curve, _extends$3({}, filterProps(this.props, false), {
         className: "recharts-area-curve",
         layout,
         type,
         connectNulls,
         fill: "none",
         points
-      })), stroke !== "none" && isRange && /* @__PURE__ */ React__default.createElement(Curve, _extends$3({}, filterProps(this.props, false), {
+      })), stroke !== "none" && isRange && /* @__PURE__ */ React.createElement(Curve, _extends$3({}, filterProps(this.props, false), {
         className: "recharts-area-curve",
         layout,
         type,
@@ -11829,7 +11829,7 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
       var _this2 = this;
       var _this$props5 = this.props, points = _this$props5.points, baseLine = _this$props5.baseLine, isAnimationActive = _this$props5.isAnimationActive, animationBegin = _this$props5.animationBegin, animationDuration = _this$props5.animationDuration, animationEasing = _this$props5.animationEasing, animationId = _this$props5.animationId;
       var _this$state = this.state, prevPoints = _this$state.prevPoints, prevBaseLine = _this$state.prevBaseLine;
-      return /* @__PURE__ */ React__default.createElement(Animate, {
+      return /* @__PURE__ */ React.createElement(Animate, {
         begin: animationBegin,
         duration: animationDuration,
         isActive: isAnimationActive,
@@ -11884,9 +11884,9 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
           }
           return _this2.renderAreaStatically(stepPoints, stepBaseLine, needClip, clipPathId);
         }
-        return /* @__PURE__ */ React__default.createElement(Layer, null, /* @__PURE__ */ React__default.createElement("defs", null, /* @__PURE__ */ React__default.createElement("clipPath", {
+        return /* @__PURE__ */ React.createElement(Layer, null, /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("clipPath", {
           id: "animationClipPath-".concat(clipPathId)
-        }, _this2.renderClipRect(t))), /* @__PURE__ */ React__default.createElement(Layer, {
+        }, _this2.renderClipRect(t))), /* @__PURE__ */ React.createElement(Layer, {
           clipPath: "url(#animationClipPath-".concat(clipPathId, ")")
         }, _this2.renderAreaStatically(points, baseLine, needClip, clipPathId)));
       });
@@ -11922,18 +11922,18 @@ var Area = /* @__PURE__ */ (function(_PureComponent) {
       }, _ref2$r = _ref2.r, r = _ref2$r === void 0 ? 3 : _ref2$r, _ref2$strokeWidth = _ref2.strokeWidth, strokeWidth = _ref2$strokeWidth === void 0 ? 2 : _ref2$strokeWidth;
       var _ref3 = hasClipDot(dot) ? dot : {}, _ref3$clipDot = _ref3.clipDot, clipDot = _ref3$clipDot === void 0 ? true : _ref3$clipDot;
       var dotSize = r * 2 + strokeWidth;
-      return /* @__PURE__ */ React__default.createElement(Layer, {
+      return /* @__PURE__ */ React.createElement(Layer, {
         className: layerClass
-      }, needClipX || needClipY ? /* @__PURE__ */ React__default.createElement("defs", null, /* @__PURE__ */ React__default.createElement("clipPath", {
+      }, needClipX || needClipY ? /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("clipPath", {
         id: "clipPath-".concat(clipPathId)
-      }, /* @__PURE__ */ React__default.createElement("rect", {
+      }, /* @__PURE__ */ React.createElement("rect", {
         x: needClipX ? left : left - width / 2,
         y: needClipY ? top : top - height / 2,
         width: needClipX ? width : width * 2,
         height: needClipY ? height : height * 2
-      })), !clipDot && /* @__PURE__ */ React__default.createElement("clipPath", {
+      })), !clipDot && /* @__PURE__ */ React.createElement("clipPath", {
         id: "clipPath-dots-".concat(clipPathId)
-      }, /* @__PURE__ */ React__default.createElement("rect", {
+      }, /* @__PURE__ */ React.createElement("rect", {
         x: left - dotSize / 2,
         y: top - dotSize / 2,
         width: width + dotSize,
@@ -12084,14 +12084,14 @@ _defineProperty$5(Area, "getComposedData", function(_ref4) {
 });
 _defineProperty$5(Area, "renderDotItem", function(option, props) {
   var dotItem;
-  if (/* @__PURE__ */ React__default.isValidElement(option)) {
-    dotItem = /* @__PURE__ */ React__default.cloneElement(option, props);
+  if (/* @__PURE__ */ React.isValidElement(option)) {
+    dotItem = /* @__PURE__ */ React.cloneElement(option, props);
   } else if (isFunction(option)) {
     dotItem = option(props);
   } else {
     var className = clsx("recharts-area-dot", typeof option !== "boolean" ? option.className : "");
     var key = props.key, rest = _objectWithoutProperties$1(props, _excluded2$1);
-    dotItem = /* @__PURE__ */ React__default.createElement(Dot, _extends$3({}, rest, {
+    dotItem = /* @__PURE__ */ React.createElement(Dot, _extends$3({}, rest, {
       key,
       className
     }));
@@ -13820,7 +13820,7 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
         var isActive = (_element$props$active = element.props.active) !== null && _element$props$active !== void 0 ? _element$props$active : isTooltipActive;
         var layout = _this.props.layout;
         var key = element.key || "_recharts-cursor";
-        return /* @__PURE__ */ React__default.createElement(Cursor, {
+        return /* @__PURE__ */ React.createElement(Cursor, {
           key,
           activeCoordinate,
           activePayload,
@@ -14352,9 +14352,9 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
       value: function renderClipPath() {
         var clipPathId = this.clipPathId;
         var _this$state$offset = this.state.offset, left = _this$state$offset.left, top = _this$state$offset.top, height = _this$state$offset.height, width = _this$state$offset.width;
-        return /* @__PURE__ */ React__default.createElement("defs", null, /* @__PURE__ */ React__default.createElement("clipPath", {
+        return /* @__PURE__ */ React.createElement("defs", null, /* @__PURE__ */ React.createElement("clipPath", {
           id: clipPathId
-        }, /* @__PURE__ */ React__default.createElement("rect", {
+        }, /* @__PURE__ */ React.createElement("rect", {
           x: left,
           y: top,
           height,
@@ -14449,12 +14449,12 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
         var _this$props6 = this.props, children = _this$props6.children, className = _this$props6.className, width = _this$props6.width, height = _this$props6.height, style = _this$props6.style, compact = _this$props6.compact, title = _this$props6.title, desc = _this$props6.desc, others = _objectWithoutProperties(_this$props6, _excluded2);
         var attrs = filterProps(others, false);
         if (compact) {
-          return /* @__PURE__ */ React__default.createElement(ChartLayoutContextProvider, {
+          return /* @__PURE__ */ React.createElement(ChartLayoutContextProvider, {
             state: this.state,
             width: this.props.width,
             height: this.props.height,
             clipPathId: this.clipPathId
-          }, /* @__PURE__ */ React__default.createElement(Surface, _extends({}, attrs, {
+          }, /* @__PURE__ */ React.createElement(Surface, _extends({}, attrs, {
             width,
             height,
             title,
@@ -14473,12 +14473,12 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
           };
         }
         var events = this.parseEventsOfWrapper();
-        return /* @__PURE__ */ React__default.createElement(ChartLayoutContextProvider, {
+        return /* @__PURE__ */ React.createElement(ChartLayoutContextProvider, {
           state: this.state,
           width: this.props.width,
           height: this.props.height,
           clipPathId: this.clipPathId
-        }, /* @__PURE__ */ React__default.createElement("div", _extends({
+        }, /* @__PURE__ */ React.createElement("div", _extends({
           className: clsx("recharts-wrapper", className),
           style: _objectSpread({
             position: "relative",
@@ -14490,7 +14490,7 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
           ref: function ref(node) {
             _this3.container = node;
           }
-        }), /* @__PURE__ */ React__default.createElement(Surface, _extends({}, attrs, {
+        }), /* @__PURE__ */ React.createElement(Surface, _extends({}, attrs, {
           width,
           height,
           title,
@@ -14596,15 +14596,15 @@ var generateCategoricalChart = function generateCategoricalChart2(_ref6) {
     } else if (isFunction(option)) {
       dot = option(props);
     } else {
-      dot = /* @__PURE__ */ React__default.createElement(Dot, props);
+      dot = /* @__PURE__ */ React.createElement(Dot, props);
     }
-    return /* @__PURE__ */ React__default.createElement(Layer, {
+    return /* @__PURE__ */ React.createElement(Layer, {
       className: "recharts-active-dot",
       key
     }, dot);
   });
   var CategoricalChart = /* @__PURE__ */ reactExports.forwardRef(function CategoricalChart2(props, ref) {
-    return /* @__PURE__ */ React__default.createElement(CategoricalChartWrapper, _extends({}, props, {
+    return /* @__PURE__ */ React.createElement(CategoricalChartWrapper, _extends({}, props, {
       ref
     }));
   });

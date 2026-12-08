@@ -6,6 +6,7 @@ import {
   createRootRoute,
 } from "@tanstack/react-router";
 import { Toaster } from "sonner";
+import { Agentation } from "agentation";
 import { ThemeProvider } from "@/components/theme-provider";
 import NetworkStatus from "@/components/network-status";
 import Nothing from "@/components/nothing";
@@ -56,6 +57,7 @@ function RootDocument({ children }: { children: ReactNode }) {
           {children}
           <Toaster richColors />
           <NetworkStatus />
+          {import.meta.env.DEV && <Agentation />}
         </ThemeProvider>
         <Scripts />
       </body>

@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import TodoList from "@/src/features/todos/components/todo-list";
+import TodoForm from "@/src/features/todos/components/todo-form";
+import TodoProgressHeader from "@/src/features/todos/components/todo-progress-header";
+import TodoFocusCard from "@/src/features/todos/components/todo-focus-card";
+import TodoQueueList from "@/src/features/todos/components/todo-queue-list";
 import { TodosChart } from "@/src/features/todos/components/todos-charts";
 import TodoInsights from "@/src/features/todos/components/todos-insights";
 import TodoStoreProvider from "@/src/features/todos/components/todo-store-provider";
-import TodoTabs from "@/src/features/todos/components/todo-tabs";
 import { getAllTodosByUserFn } from "@/src/server/todos";
 
 export const Route = createFileRoute("/_protected/todos")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    tab: typeof search.tab === "string" ? search.tab : undefined,
-  }),
   loader: async () => {
     const initialTodos = await getAllTodosByUserFn();
     return { initialTodos };
@@ -22,20 +21,23 @@ function TodosPage() {
 
   return (
     <TodoStoreProvider initialTodos={initialTodos}>
-      {/* Desktop View */}
-      <div className="p-4 hidden lg:flex flex-col lg:flex-row gap-4">
-        <div className="w-full max-w-lg flex-shrink-0">
-          <TodoList />
-        </div>
+      <div className="h-full overflow-y-auto overflow-x-hidden">
+        <div className="mx-auto max-w-xl px-4 py-3 space-y-4 lg:max-w-6xl lg:p-6 lg:grid lg:grid-cols-[minmax(0,540px)_1fr] lg:gap-6 lg:space-y-0 lg:items-start">
+          {/* Primary Focus Column (Mobile-First) */}
+          <div className="space-y-4">
+            <TodoProgressHeader />
+            <TodoForm />
+            <TodoFocusCard />
+            <TodoQueueList />
+          </div>
 
-        <div className="w-full max-w-2xl space-y-4">
-          <TodoInsights />
-          <TodosChart />
+          {/* Desktop Insights & Chart Column */}
+          <aside className="hidden lg:block space-y-4">
+            <TodoInsights />
+            <TodosChart />
+          </aside>
         </div>
       </div>
-
-      {/* Mobile View with Persisted Tabs */}
-      <TodoTabs />
     </TodoStoreProvider>
   );
 }

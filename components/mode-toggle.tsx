@@ -4,7 +4,13 @@ import { useTheme } from "next-themes";
 import { Button } from "./ui/button";
 import { Spinner } from "./ui/spinner";
 
-export function ModeToggle({ asChild }: { asChild?: boolean }) {
+export function ModeToggle({
+  asChild,
+  iconOnly,
+}: {
+  asChild?: boolean;
+  iconOnly?: boolean;
+}) {
   const { theme, setTheme, systemTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
@@ -33,6 +39,26 @@ export function ModeToggle({ asChild }: { asChild?: boolean }) {
 
   const resolvedTheme = theme === "system" ? systemTheme : theme;
   const isDark = resolvedTheme === "dark";
+
+  if (iconOnly) {
+    return (
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Toggle theme"
+        className="h-8 w-8 rounded-full cursor-pointer"
+        onClick={toggleTheme}
+      >
+        {!mounted ? (
+          <Spinner />
+        ) : isDark ? (
+          <Moon className="h-4 w-4" />
+        ) : (
+          <Sun className="h-4 w-4" />
+        )}
+      </Button>
+    );
+  }
 
   const content = !mounted ? (
     <div className="flex w-full justify-center"><Spinner /></div>

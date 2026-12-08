@@ -424,7 +424,7 @@ function getSerializedResponseState() {
   };
 }
 async function getStartManifest(matchedRoutes) {
-  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-NaqQDLa_.mjs");
+  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-ClrBhlKt.mjs");
   const startManifest = tsrStartManifest();
   let routes = startManifest.routes;
   routes[rootRouteId];
@@ -1973,7 +1973,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
   const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-    import("./router-2Dz9K0ay.mjs").then((n) => n.router),
+    import("./router-Cq49cPNa.mjs").then((n) => n.router),
     import("./start-HYkvq4Ni.mjs"),
     import("./empty-plugin-adapters-BFgPZ6_d.mjs")
   ]);

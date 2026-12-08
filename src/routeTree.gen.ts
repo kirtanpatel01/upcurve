@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ProtectedDashboardRouteImport } from './routes/_protected/dashboard'
 import { Route as ProtectedExerciseRouteImport } from './routes/_protected/exercise'
 import { Route as ProtectedHabitsRouteImport } from './routes/_protected/habits'
+import { Route as ProtectedProfileRouteImport } from './routes/_protected/profile'
 import { Route as ProtectedTodosRouteImport } from './routes/_protected/todos'
 import { Route as AuthConfirmEmailRouteImport } from './routes/auth/confirm-email'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -50,6 +51,11 @@ const ProtectedExerciseRoute = ProtectedExerciseRouteImport.update({
 const ProtectedHabitsRoute = ProtectedHabitsRouteImport.update({
   id: '/habits',
   path: '/habits',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedProfileRoute = ProtectedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedTodosRoute = ProtectedTodosRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof ProtectedDashboardRoute
   '/exercise': typeof ProtectedExerciseRoute
   '/habits': typeof ProtectedHabitsRoute
+  '/profile': typeof ProtectedProfileRoute
   '/todos': typeof ProtectedTodosRoute
   '/auth/confirm-email': typeof AuthConfirmEmailRoute
   '/auth/login': typeof AuthLoginRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof ProtectedDashboardRoute
   '/exercise': typeof ProtectedExerciseRoute
   '/habits': typeof ProtectedHabitsRoute
+  '/profile': typeof ProtectedProfileRoute
   '/todos': typeof ProtectedTodosRoute
   '/auth/confirm-email': typeof AuthConfirmEmailRoute
   '/auth/login': typeof AuthLoginRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/_protected/dashboard': typeof ProtectedDashboardRoute
   '/_protected/exercise': typeof ProtectedExerciseRoute
   '/_protected/habits': typeof ProtectedHabitsRoute
+  '/_protected/profile': typeof ProtectedProfileRoute
   '/_protected/todos': typeof ProtectedTodosRoute
   '/auth/confirm-email': typeof AuthConfirmEmailRoute
   '/auth/login': typeof AuthLoginRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/exercise'
     | '/habits'
+    | '/profile'
     | '/todos'
     | '/auth/confirm-email'
     | '/auth/login'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/exercise'
     | '/habits'
+    | '/profile'
     | '/todos'
     | '/auth/confirm-email'
     | '/auth/login'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/_protected/dashboard'
     | '/_protected/exercise'
     | '/_protected/habits'
+    | '/_protected/profile'
     | '/_protected/todos'
     | '/auth/confirm-email'
     | '/auth/login'
@@ -229,6 +241,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedHabitsRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/profile': {
+      id: '/_protected/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProtectedProfileRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/todos': {
       id: '/_protected/todos'
       path: '/todos'
@@ -285,6 +304,7 @@ interface ProtectedRouteChildren {
   ProtectedDashboardRoute: typeof ProtectedDashboardRoute
   ProtectedExerciseRoute: typeof ProtectedExerciseRoute
   ProtectedHabitsRoute: typeof ProtectedHabitsRoute
+  ProtectedProfileRoute: typeof ProtectedProfileRoute
   ProtectedTodosRoute: typeof ProtectedTodosRoute
 }
 
@@ -292,6 +312,7 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedDashboardRoute: ProtectedDashboardRoute,
   ProtectedExerciseRoute: ProtectedExerciseRoute,
   ProtectedHabitsRoute: ProtectedHabitsRoute,
+  ProtectedProfileRoute: ProtectedProfileRoute,
   ProtectedTodosRoute: ProtectedTodosRoute,
 }
 

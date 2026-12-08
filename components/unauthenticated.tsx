@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Button } from "./ui/button";
 
 function Unauthenticated() {
@@ -7,7 +7,7 @@ function Unauthenticated() {
       <span className="text-9xl font-bold">401</span>
       <div className="flex items-center gap-2">
         Unauthenticated!{" "}
-        <Link href={"/"}>
+        <Link to="/">
           <Button>Home</Button>
         </Link>
       </div>

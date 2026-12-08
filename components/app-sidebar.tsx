@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Brain,
   ChartSpline,
@@ -7,7 +5,7 @@ import {
   Home,
   ListTodo,
 } from "lucide-react";
-import Link from "next/link";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Sidebar,
   SidebarContent,
@@ -20,7 +18,6 @@ import {
 } from "./ui/sidebar";
 import { ModeToggle } from "./mode-toggle";
 import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Spinner } from "./ui/spinner";
 import { toast } from "sonner";
@@ -28,7 +25,7 @@ import { authClient } from "@/lib/auth/client";
 
 export default function AppSidebar() {
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleLogout = async () => {
     setLoading(true);
@@ -36,10 +33,10 @@ export default function AppSidebar() {
       await authClient.signOut({
         fetchOptions: {
           onSuccess: () => {
-            router.push('/')
-          }
-        }
-      })
+            navigate({ to: "/" });
+          },
+        },
+      });
       toast.success("Successfully logout.");
     } catch (error) {
       console.error(error)
@@ -77,7 +74,7 @@ export default function AppSidebar() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href={"/"}>
+            <Link to="/">
               <SidebarMenuButton className="cursor-pointer">
                 <ChartSpline className="text-primary" />
                 <span className="text-base font-bold">Upcurve</span>
@@ -93,7 +90,7 @@ export default function AppSidebar() {
             {items.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild>
-                  <Link href={item.url} className="flex items-center">
+                  <Link to={item.url} className="flex items-center">
                     <item.icon />
                     <span>{item.title}</span>
                   </Link>

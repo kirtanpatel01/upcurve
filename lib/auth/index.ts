@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "../db";
 import * as schema from "../db/schema";
-import { headers } from "next/headers";
+import { getRequestHeaders } from "@tanstack/react-start/server";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -22,7 +22,7 @@ export const auth = betterAuth({
 
 export async function getUser() {
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: getRequestHeaders(),
   });
   if (!session) return null;
   const { user } = session;

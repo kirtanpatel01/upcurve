@@ -1,5 +1,3 @@
-"use client";
-
 import { motion, Variants } from "motion/react";
 
 export function TodoIcon({ size = 24, className = "" }: { size?: number; className?: string }) {
